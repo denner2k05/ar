@@ -74,12 +74,10 @@ export default function Home() {
       const data = await response.json();
       if (data.init_point) window.location.href = data.init_point;
       else {
-        setShowCheckout(true);
-        setNotice(data.demo ? "Modo apresentação ativo: configure o token do Mercado Pago para abrir o checkout real." : "Checkout criado.");
+        setNotice(data.error || "Não foi possível iniciar o checkout do Mercado Pago.");
       }
     } catch {
-      setShowCheckout(true);
-      setNotice("Modo apresentação ativo. O checkout real será habilitado após configurar as credenciais do Mercado Pago.");
+      setNotice("Não foi possível conectar ao Mercado Pago. Tente novamente.");
     } finally {
       setIsProcessing(false);
     }
@@ -124,7 +122,7 @@ export default function Home() {
             <section className="amenity-list"><h2>O que esse lugar oferece</h2><div className="amenity-items"><span><Wifi size={20} /> Wi-Fi</span><span><House size={20} /> Cozinha</span><span><Sparkles size={20} /> Piscina privativa</span><span><BedDouble size={20} /> Roupa de cama</span><span><Bath size={20} /> Água quente</span><span><Users size={20} /> Espaço para trabalho</span></div></section>
           </div>
 
-          <aside className="booking-card"><div className="price-line"><span><b>{money(nightly)}</b> noite</span><span className="muted">★ 5,0</span></div><div className="date-box"><label>CHECK-IN<input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} /></label><label>CHECKOUT<input type="date" value={checkOut} min={checkIn} onChange={e => setCheckOut(e.target.value)} /></label></div><div className="guest-box"><label>HÓSPEDES<select value={guests} onChange={e => setGuests(Number(e.target.value))}>{[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>)}</select></label><ChevronDown size={17} /></div><button className="reserve-button" onClick={startCheckout} disabled={isProcessing}>{isProcessing ? "Abrindo checkout..." : "Reservar"}</button><p className="no-charge">Você ainda não será cobrado</p><div className="breakdown"><div><span>{money(nightly)} x {nights} noites</span><span>{money(subtotal)}</span></div><div><span>Taxa de limpeza</span><span>{money(cleaning)}</span></div><div><span>Taxa de serviço</span><span>{money(service)}</span></div><div className="total"><strong>Total</strong><strong>{money(total)}</strong></div></div><div className="payment-badge"><span className="mp-dot">MP</span><span>Checkout seguro via Mercado Pago</span></div></aside>
+          <aside className="booking-card"><div className="price-line"><span><b>{money(nightly)}</b> noite</span><span className="muted">★ 5,0</span></div><div className="date-box"><label>CHECK-IN<input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} /></label><label>CHECKOUT<input type="date" value={checkOut} min={checkIn} onChange={e => setCheckOut(e.target.value)} /></label></div><div className="guest-box"><label>HÓSPEDES<select value={guests} onChange={e => setGuests(Number(e.target.value))}>{[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>)}</select></label><ChevronDown size={17} /></div><button className="reserve-button" onClick={startCheckout} disabled={isProcessing}>{isProcessing ? "Abrindo checkout..." : "Reservar"}</button><p className="no-charge">Você ainda não será cobrado</p><div className="breakdown"><div><span>{money(nightly)} x {nights} noites</span><span>{money(subtotal)}</span></div><div><span>Taxa de limpeza</span><span>{money(cleaning)}</span></div><div><span>Taxa de serviço</span><span>{money(service)}</span></div><div className="total"><strong>Total</strong><strong>{money(total)}</strong></div></div><div className="payment-badge"><span className="mp-dot">MP</span><span>Pix e cartões via Mercado Pago</span></div></aside>
         </div>
       </main>
 

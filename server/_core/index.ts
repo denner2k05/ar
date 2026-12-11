@@ -1,4 +1,5 @@
 import "dotenv/config";
+import crypto from "node:crypto";
 import express from "express";
 import { createServer } from "http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
@@ -17,10 +18,29 @@ async function startServer() {
   app.get("/api/platform/config.js", (_req, res) => {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
   });
+  app.post("/api/mercadopago/webhook", async (req, res) => {
+    const webhookSecret = process.env.MP_WEBHOOK_SECRET;
+    if (webhookSecret) {
+      const signature = String(req.header("x-signature") || "");
+      const requestId = String(req.header("x-request-id") || "");
+      const dataId = String(req.query["data.id"] || req.body?.data?.id || "");
+      const parts = Object.fromEntries(signature.split(",").map(part => {
+        const [key, ...value] = part.trim().split("=");
+        return [key, value.join("=")];
+      }));
+      const manifest = `id:${dataId};request-id:${requestId};ts:${parts.ts};`;
+      const expected = crypto.createHmac("sha256", webhookSecret).update(manifest).digest("hex");
+      if (!parts.v1 || !crypto.timingSafeEqual(Buffer.from(parts.v1), Buffer.from(expected))) {
+        return res.sendStatus(401);
+      }
+    }
+    console.log("Mercado Pago webhook received", { type: req.query.type || req.body?.type, dataId: req.query["data.id"] || req.body?.data?.id });
+    return res.sendStatus(200);
+  });
   app.post("/api/checkout", async (req, res) => {
     const { checkIn, checkOut, guests, total } = req.body ?? {};
     const accessToken = process.env.MP_ACCESS_TOKEN;
-    if (!accessToken) return res.json({ demo: true, checkIn, checkOut, guests, total });
+    if (!accessToken) return res.status(503).json({ error: "Pagamento indisponível: configure MP_ACCESS_TOKEN no servidor." });
     try {
       const origin = process.env.PUBLIC_APP_URL || `${req.protocol}://${req.get("host")}`;
       const isLocalOrigin = /localhost|127\.0\.0\.1|0\.0\.0\.0/.test(origin);
@@ -30,6 +50,7 @@ async function startServer() {
         ...(isLocalOrigin ? {} : {
           back_urls: { success: `${origin}/?payment=success`, failure: `${origin}/?payment=failure`, pending: `${origin}/?payment=pending` },
           auto_return: "approved",
+          notification_url: `${origin}/api/mercadopago/webhook`,
         }),
         metadata: { checkIn, checkOut, guests },
       };
