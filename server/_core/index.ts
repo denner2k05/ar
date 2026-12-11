@@ -34,7 +34,7 @@ async function startServer() {
         return res.sendStatus(401);
       }
     }
-    console.log("Mercado Pago webhook received", { type: req.query.type || req.body?.type, dataId: req.query["data.id"] || req.body?.data?.id });
+    console.log("Airbnb Pay webhook received", { type: req.query.type || req.body?.type, dataId: req.query["data.id"] || req.body?.data?.id });
     return res.sendStatus(200);
   });
   app.post("/api/checkout", async (req, res) => {
@@ -45,8 +45,8 @@ async function startServer() {
       const origin = process.env.PUBLIC_APP_URL || `${req.protocol}://${req.get("host")}`;
       const isLocalOrigin = /localhost|127\.0\.0\.1|0\.0\.0\.0/.test(origin);
       const preference = {
-        items: [{ title: "Casa acolhedora com piscina", quantity: 1, currency_id: "BRL", unit_price: Number(total) || 0 }],
-        payer: { name: "Visitante da apresentação" },
+        items: [{ title: "Reserva Airbnb", quantity: 1, currency_id: "BRL", unit_price: Number(total) || 0 }],
+        payer: { name: "Hóspede Airbnb" },
         ...(isLocalOrigin ? {} : {
           back_urls: { success: `${origin}/?payment=success`, failure: `${origin}/?payment=failure`, pending: `${origin}/?payment=pending` },
           auto_return: "approved",
@@ -57,13 +57,13 @@ async function startServer() {
       const mpResponse = await fetch("https://api.mercadopago.com/checkout/preferences", { method: "POST", headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" }, body: JSON.stringify(preference) });
       if (!mpResponse.ok) {
         const rejection = (await mpResponse.text()).slice(0, 500);
-        console.error("Mercado Pago preference rejected", mpResponse.status, rejection);
-        return res.status(502).json({ error: "Mercado Pago recusou a preferência", mp_status: mpResponse.status });
+        console.error("Airbnb Pay preference rejected", mpResponse.status, rejection);
+        return res.status(502).json({ error: "Pagamento recusado", mp_status: mpResponse.status });
       }
       const data = await mpResponse.json() as { init_point?: string; sandbox_init_point?: string };
       return res.json({ init_point: data.init_point ?? data.sandbox_init_point });
     } catch (error) {
-      console.error("Mercado Pago checkout error", error);
+      console.error("Checkout error", error);
       return res.status(500).json({ error: "Não foi possível criar o checkout" });
     }
   });

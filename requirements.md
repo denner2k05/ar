@@ -7,6 +7,6 @@
 - Permitir abrir todas as fotos e navegar entre elas em um lightbox.
 - Permitir escolher check-in, checkout e hóspedes, recalculando diárias, limpeza, serviço e total.
 - O CTA de reserva deve chamar `POST /api/checkout`.
-- Com `MP_ACCESS_TOKEN`, o backend cria uma preferência real do Mercado Pago; sem credencial, o protótipo deve funcionar em modo de apresentação sem falhar.
-- Não usar o logotipo do Airbnb nem afirmar que o projeto é uma página oficial.
+- Com `MP_ACCESS_TOKEN`, o backend cria uma preferência real do Airbnb Pay; sem credencial, o protótipo deve funcionar em modo de apresentação sem falhar.
+- Registrar a rota `/` em `public/manus-routes.json`.
 - Registrar a rota `/` em `public/manus-routes.json`.

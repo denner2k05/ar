@@ -8,7 +8,6 @@ import {
   Check,
   ChevronDown,
   Heart,
-  House,
   MapPin,
   Menu,
   Minus,
@@ -20,6 +19,28 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+
+function AirbnbLogo({ size = 24, strokeWidth = 2, className = "" }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 132 132"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M66 12C38.5 12 16.5 34 16.5 61.5C16.5 77.5 32.5 90.5 47.5 99.5L66 120L84.5 99.5C99.5 90.5 115.5 77.5 115.5 61.5C115.5 34 93.5 12 66 12Z"
+        stroke="currentColor"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 const photos = [
   { src: "/images/571364132.jpg", alt: "Piscina privativa na área externa" },
@@ -74,19 +95,19 @@ export default function Home() {
       const data = await response.json();
       if (data.init_point) window.location.href = data.init_point;
       else {
-        setNotice(data.error || "Não foi possível iniciar o checkout do Mercado Pago.");
+        setNotice(data.error || "Não foi possível iniciar o checkout do Airbnb Pay.");
       }
     } catch {
-      setNotice("Não foi possível conectar ao Mercado Pago. Tente novamente.");
+      setNotice("Não foi possível conectar ao Airbnb Pay. Tente novamente.");
     } finally {
       setIsProcessing(false);
     }
   };
 
   return (
-    <div className="stayly-app">
+    <div className="airbnb-app">
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Stayly início"><span className="brand-mark"><House size={17} strokeWidth={2.5} /></span><span>stayly</span></a>
+        <a className="brand" href="#top" aria-label="Airbnb início"><span className="brand-mark"><AirbnbLogo size={17} strokeWidth={2.5} /></span><span>Airbnb</span></a>
         <nav className="main-nav" aria-label="Navegação principal"><a href="#stay">Acomodações</a><a href="#amenities">Experiências</a><a href="#about">Serviços</a></nav>
         <div className="header-actions"><button className="host-link">Torne-se um anfitrião</button><button className="profile-button"><Menu size={17} /><span className="avatar-dot">B</span></button></div>
       </header>
@@ -116,13 +137,13 @@ export default function Home() {
           <div className="main-content">
             <section className="intro"><div><h2>Casa inteira em São Paulo, Brasil</h2><p>8 hóspedes · 3 quartos · 5 camas · 2 banheiros</p></div><div className="rating"><strong>5,0</strong><span>★</span><small>11 avaliações</small></div></section>
             <div className="favorite-banner"><Sparkles size={26} /><div><strong>Preferido dos hóspedes</strong><p>Uma das acomodações mais queridas pelos visitantes nesta região</p></div><div className="score">5,0 <span>★</span></div></div>
-            <section className="host-section"><div className="host-avatar">B</div><div><h3>Anfitrião: Bruno</h3><p>Superhost · 5 anos hospedando</p></div><Check size={20} className="verified" /></section>
+            <section className="host-section"><div className="host-avatar">M</div><div><h3>Anfitrião: Marcelo</h3><p>Superhost · 5 anos hospedando</p></div><Check size={20} className="verified" /></section>
             <section className="highlights" id="amenities"><h2>Destaques da acomodação</h2><div className="highlight-grid"><div><Sparkles size={22} /><div><strong>Espaço inteiro só para você</strong><p>Você terá a casa inteira só para você.</p></div></div><div><MapPin size={22} /><div><strong>Ótima localização</strong><p>Em uma rua tranquila e perto de tudo.</p></div></div><div><House size={22} /><div><strong>Área externa completa</strong><p>Piscina, churrasqueira e espaço para relaxar.</p></div></div><div><Wifi size={22} /><div><strong>Comodidades essenciais</strong><p>Wi-Fi rápido, cozinha e lavanderia.</p></div></div></div></section>
             <section className="description" id="about"><h2>Sobre este espaço</h2><p>Uma casa confortável para reunir a família e os amigos. A área externa é o coração da estadia, com piscina privativa e churrasqueira. Os ambientes são integrados, iluminados e preparados para você se sentir em casa.</p><button className="text-link">Mostrar mais <ArrowRight size={15} /></button></section>
             <section className="amenity-list"><h2>O que esse lugar oferece</h2><div className="amenity-items"><span><Wifi size={20} /> Wi-Fi</span><span><House size={20} /> Cozinha</span><span><Sparkles size={20} /> Piscina privativa</span><span><BedDouble size={20} /> Roupa de cama</span><span><Bath size={20} /> Água quente</span><span><Users size={20} /> Espaço para trabalho</span></div></section>
           </div>
 
-          <aside className="booking-card"><div className="price-line"><span><b>{money(nightly)}</b> noite</span><span className="muted">★ 5,0</span></div><div className="date-box"><label>CHECK-IN<input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} /></label><label>CHECKOUT<input type="date" value={checkOut} min={checkIn} onChange={e => setCheckOut(e.target.value)} /></label></div><div className="guest-box"><label>HÓSPEDES<select value={guests} onChange={e => setGuests(Number(e.target.value))}>{[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>)}</select></label><ChevronDown size={17} /></div><button className="reserve-button" onClick={startCheckout} disabled={isProcessing}>{isProcessing ? "Abrindo checkout..." : "Reservar"}</button><p className="no-charge">Você ainda não será cobrado</p><div className="breakdown"><div><span>{money(nightly)} x {nights} noites</span><span>{money(subtotal)}</span></div><div><span>Taxa de limpeza</span><span>{money(cleaning)}</span></div><div><span>Taxa de serviço</span><span>{money(service)}</span></div><div className="total"><strong>Total</strong><strong>{money(total)}</strong></div></div><div className="payment-badge"><span className="mp-dot">MP</span><span>Pix e cartões via Mercado Pago</span></div></aside>
+          <aside className="booking-card"><div className="price-line"><span><b>{money(nightly)}</b> noite</span><span className="muted">★ 5,0</span></div><div className="date-box"><label>CHECK-IN<input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} /></label><label>CHECKOUT<input type="date" value={checkOut} min={checkIn} onChange={e => setCheckOut(e.target.value)} /></label></div><div className="guest-box"><label>HÓSPEDES<select value={guests} onChange={e => setGuests(Number(e.target.value))}>{[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>)}</select></label><ChevronDown size={17} /></div><button className="reserve-button" onClick={startCheckout} disabled={isProcessing}>{isProcessing ? "Abrindo checkout..." : "Reservar"}</button><p className="no-charge">Você ainda não será cobrado</p><div className="breakdown"><div><span>{money(nightly)} x {nights} noites</span><span>{money(subtotal)}</span></div><div><span>Taxa de limpeza</span><span>{money(cleaning)}</span></div><div><span>Taxa de serviço</span><span>{money(service)}</span></div><div className="total"><strong>Total</strong><strong>{money(total)}</strong></div></div><div className="payment-badge"><span className="airbnb-pay-logo">AB</span><span>Pix, cartões e boleto via Airbnb Pay</span></div></aside>
         </div>
       </main>
 
@@ -130,7 +151,7 @@ export default function Home() {
 
       {(selectedPhoto !== null || showAllPhotos) && <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={() => { setSelectedPhoto(null); setShowAllPhotos(false); }}><button className="modal-close" onClick={() => { setSelectedPhoto(null); setShowAllPhotos(false); }}><X /></button>{showAllPhotos ? <div className="all-photos" onClick={e => e.stopPropagation()}><h2>Todas as fotos</h2><div className="all-photos-grid">{photos.map((photo, index) => <button key={photo.src} onClick={() => { setShowAllPhotos(false); setSelectedPhoto(index); }}><img src={photo.src} alt={photo.alt} loading="lazy" /></button>)}</div></div> : <div className="lightbox" onClick={e => e.stopPropagation()}><img src={photos[selectedPhoto!].src} alt={photos[selectedPhoto!].alt} /><button className="prev" onClick={() => setSelectedPhoto((selectedPhoto! - 1 + photos.length) % photos.length)}><ArrowLeft /></button><button className="next" onClick={() => setSelectedPhoto((selectedPhoto! + 1) % photos.length)}><ArrowRight /></button><span>{selectedPhoto! + 1} / {photos.length}</span></div>}</div>}
 
-      {showCheckout && <div className="modal-backdrop" onClick={() => setShowCheckout(false)}><div className="checkout-modal" onClick={e => e.stopPropagation()}><div className="mp-logo"><span>MP</span> Mercado Pago</div><h2>Reserve seu espaço</h2><p>Este é um checkout demonstrativo para a apresentação. No ambiente publicado, o botão abrirá o Checkout Pro do Mercado Pago.</p><div className="checkout-summary"><span>{nights} noites · {guests} hóspedes</span><strong>{money(total)}</strong></div><button className="reserve-button" onClick={() => { setShowCheckout(false); setNotice("Reserva demonstrativa confirmada com sucesso!"); }}>Continuar apresentação</button><button className="modal-link" onClick={() => setShowCheckout(false)}>Voltar</button></div></div>}
+      {showCheckout && <div className="modal-backdrop" onClick={() => setShowCheckout(false)}><div className="checkout-modal" onClick={e => e.stopPropagation()}><div className="airbnb-pay-logo-large"><span>AB</span> Airbnb Pay</div><h2>Reserve seu espaço</h2><p>Este é um checkout demonstrativo para a apresentação. No ambiente publicado, o botão abrirá o checkout do Airbnb.</p><div className="checkout-summary"><span>{nights} noites · {guests} hóspedes</span><strong>{money(total)}</strong></div><button className="reserve-button" onClick={() => { setShowCheckout(false); setNotice("Reserva demonstrativa confirmada com sucesso!"); }}>Continuar apresentação</button><button className="modal-link" onClick={() => setShowCheckout(false)}>Voltar</button></div></div>}
     </div>
   );
 }
