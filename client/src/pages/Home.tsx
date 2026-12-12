@@ -19,6 +19,15 @@ import {
   Users,
   Wifi,
   X,
+  Shield,
+  Leaf,
+  Coffee,
+  Tv,
+  WashingMachine,
+  ParkingCircle,
+  AlertCircle,
+  AlertTriangle,
+  Lock,
 } from "lucide-react";
 
 function AirbnbLogo({ size = 24, strokeWidth = 2, className = "" }) {
@@ -68,12 +77,44 @@ const galleryOrder = [
   photos[10], // quarto
 ];
 
+const highlights = [
+  { icon: Sparkles, title: "Espaço inteiro só para você", desc: "Você terá a casa inteira só para você e seus acompanhantes." },
+  { icon: MapPin, title: "Ótima localização", desc: "Em uma rua tranquila e perto de tudo que você precisa." },
+  { icon: HomeIcon, title: "Área externa completa", desc: "Piscina, churrasqueira e espaço para relaxar ao ar livre." },
+  { icon: Wifi, title: "Comodidades essenciais", desc: "Wi-Fi rápido, cozinha equipada e lavanderia disponível." },
+];
+
+const amenities = [
+  { icon: Wifi, label: "Wi-Fi" },
+  { icon: HomeIcon, label: "Cozinha completa" },
+  { icon: Sparkles, label: "Piscina privativa" },
+  { icon: BedDouble, label: "Roupa de cama" },
+  { icon: Bath, label: "Água quente" },
+  { icon: Users, label: "Espaço para trabalho" },
+  { icon: Tv, label: "TV" },
+  { icon: Coffee, label: "Cafeteira" },
+  { icon: WashingMachine, label: "Máquina de lavar" },
+  { icon: ParkingCircle, label: "Estacionamento" },
+  { icon: Leaf, label: "Ar-condicionado" },
+  { icon: Shield, label: "Kit primeiros socorros" },
+];
+
+const safetyItems = [
+  { icon: AlertCircle, label: "Detector de fumaça" },
+  { icon: AlertTriangle, label: "Detector de monóxido" },
+  { icon: Lock, label: "Fechadura na porta do quarto" },
+  { icon: Shield, label: "Kit de primeiros socorros" },
+  { icon: Check, label: "Extintor de incêndio" },
+];
+
 const nightsBetween = (start: string, end: string) => {
   const days = Math.ceil((new Date(end).getTime() - new Date(start).getTime()) / 86400000);
   return Math.max(1, Number.isFinite(days) ? days : 1);
 };
 
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+const formatDate = (dateStr: string) => new Date(dateStr + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
 
 export default function Home() {
   const [checkIn, setCheckIn] = useState("2027-01-06");
@@ -142,11 +183,11 @@ export default function Home() {
           </button>
           <button className="search-segment">
             <span>Check-in</span>
-            <strong>{new Date(checkIn + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}</strong>
+            <strong>{formatDate(checkIn)}</strong>
           </button>
           <button className="search-segment">
             <span>Checkout</span>
-            <strong>{new Date(checkOut + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}</strong>
+            <strong>{formatDate(checkOut)}</strong>
           </button>
           <button className="search-segment guests-segment">
             <span>Hóspedes</span>
@@ -184,10 +225,13 @@ export default function Home() {
             <button className="gallery-tile" onClick={() => setSelectedPhoto(3)}>
               <img src={galleryOrder[3].src} alt={galleryOrder[3].alt} loading="lazy" />
             </button>
-            <button className="gallery-tile gallery-tile-last" onClick={() => setSelectedPhoto(4)}>
+            <button className="gallery-tile" onClick={() => setSelectedPhoto(4)}>
               <img src={galleryOrder[4].src} alt={galleryOrder[4].alt} loading="lazy" />
-              <span className="view-all" onClick={(e) => { e.stopPropagation(); setShowAllPhotos(true); }}>
-                Mostrar todas as fotos
+            </button>
+            <button className="gallery-tile view-all-tile" onClick={(e) => { e.stopPropagation(); setShowAllPhotos(true); }}>
+              <span className="view-all-content">
+                <span className="view-all-count">+{photos.length - 5}</span>
+                <span>Ver todas</span>
               </span>
             </button>
           </div>
@@ -231,34 +275,15 @@ export default function Home() {
             <section className="highlights" id="amenities" aria-labelledby="highlights-heading">
               <h2 id="highlights-heading">Destaques da acomodação</h2>
               <div className="highlight-grid">
-                <div>
-                  <Sparkles size={22} aria-hidden="true" />
-                  <div>
-                    <strong>Espaço inteiro só para você</strong>
-                    <p>Você terá a casa inteira só para você.</p>
+                {highlights.map((h, i) => (
+                  <div key={i} className="highlight-card">
+                    <div className="highlight-icon"><h.icon size={22} aria-hidden="true" /></div>
+                    <div>
+                      <strong>{h.title}</strong>
+                      <p>{h.desc}</p>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <MapPin size={22} aria-hidden="true" />
-                  <div>
-                    <strong>Ótima localização</strong>
-                    <p>Em uma rua tranquila e perto de tudo.</p>
-                  </div>
-                </div>
-                <div>
-                  <HomeIcon size={22} aria-hidden="true" />
-                  <div>
-                    <strong>Área externa completa</strong>
-                    <p>Piscina, churrasqueira e espaço para relaxar.</p>
-                  </div>
-                </div>
-                <div>
-                  <Wifi size={22} aria-hidden="true" />
-                  <div>
-                    <strong>Comodidades essenciais</strong>
-                    <p>Wi-Fi rápido, cozinha e lavanderia.</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </section>
 
@@ -270,57 +295,141 @@ export default function Home() {
 
             <section className="amenity-list" aria-labelledby="amenities-list-heading">
               <h2 id="amenities-list-heading">O que esse lugar oferece</h2>
-              <div className="amenity-items">
-                <span><Wifi size={20} aria-hidden="true" /> Wi-Fi</span>
-                <span><HomeIcon size={20} aria-hidden="true" /> Cozinha</span>
-                <span><Sparkles size={20} aria-hidden="true" /> Piscina privativa</span>
-                <span><BedDouble size={20} aria-hidden="true" /> Roupa de cama</span>
-                <span><Bath size={20} aria-hidden="true" /> Água quente</span>
-                <span><Users size={20} aria-hidden="true" /> Espaço para trabalho</span>
+              <div className="amenity-grid">
+                {amenities.map((a, i) => (
+                  <button key={i} className="amenity-card">
+                    <div className="amenity-icon-wrapper"><a.icon size={20} aria-hidden="true" /></div>
+                    <span>{a.label}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="safety-section" aria-labelledby="safety-heading">
+              <h2 id="safety-heading">Itens de segurança</h2>
+              <div className="safety-grid">
+                {safetyItems.map((s, i) => (
+                  <div key={i} className="safety-card">
+                    <div className="safety-icon-wrapper"><s.icon size={20} aria-hidden="true" /></div>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
               </div>
             </section>
           </div>
 
           <aside className="booking-card" aria-labelledby="booking-heading">
             <h2 id="booking-heading" className="visually-hidden">Reservar esta acomodação</h2>
+
             <div className="price-line">
-              <span>
-                <b>{money(nightly)}</b> noite
-              </span>
-              <span className="muted" aria-label="Avaliação 5 de 5">★ 5,0</span>
+              <div className="price-main">
+                <span className="price-amount">{money(nightly)}</span>
+                <span className="price-period">noite</span>
+              </div>
+              <div className="price-rating">
+                <span aria-hidden="true">★</span>
+                <strong>5,0</strong>
+              </div>
             </div>
-            <div className="date-box">
+
+            <div className="date-picker-group">
+              <div className="date-field">
+                <label>
+                  <span>Check-in</span>
+                  <div className="date-input-wrapper">
+                    <CalendarDays size={18} aria-hidden="true" />
+                    <input
+                      type="date"
+                      value={checkIn}
+                      onChange={e => setCheckIn(e.target.value)}
+                      min={new Date().toISOString().split("T")[0]}
+                      placeholder="dd/mm/aaaa"
+                    />
+                  </div>
+                  <span className="date-display">{formatDate(checkIn)}</span>
+                </label>
+              </div>
+              <div className="date-divider" aria-hidden="true" />
+              <div className="date-field">
+                <label>
+                  <span>Checkout</span>
+                  <div className="date-input-wrapper">
+                    <CalendarDays size={18} aria-hidden="true" />
+                    <input
+                      type="date"
+                      value={checkOut}
+                      min={checkIn}
+                      onChange={e => setCheckOut(e.target.value)}
+                      placeholder="dd/mm/aaaa"
+                    />
+                  </div>
+                  <span className="date-display">{formatDate(checkOut)}</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="guest-picker">
               <label>
-                <span>CHECK-IN</span>
-                <input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} min={new Date().toISOString().split("T")[0]} />
-              </label>
-              <label>
-                <span>CHECKOUT</span>
-                <input type="date" value={checkOut} min={checkIn} onChange={e => setCheckOut(e.target.value)} />
+                <span>Hóspedes</span>
+                <div className="guest-select-wrapper">
+                  <Users size={18} aria-hidden="true" />
+                  <select value={guests} onChange={e => setGuests(Number(e.target.value))}>
+                    {[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n => (
+                      <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>
+                    ))}
+                  </select>
+                  <ChevronDown size={17} aria-hidden="true" />
+                </div>
               </label>
             </div>
-            <div className="guest-box">
-              <label>
-                <span>HÓSPEDES</span>
-                <select value={guests} onChange={e => setGuests(Number(e.target.value))}>
-                  {[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>)}
-                </select>
-                <ChevronDown size={17} aria-hidden="true" />
-              </label>
-            </div>
+
             <button className="reserve-button" onClick={startCheckout} disabled={isProcessing}>
-              {isProcessing ? "Redirecionando..." : "Reservar"}
+              {isProcessing ? "Redirecionando para o Mercado Pago..." : "Reservar"}
             </button>
-            <p className="no-charge">Você ainda não será cobrado</p>
+
+            <p className="no-charge">Você só será cobrado após a confirmação da reserva</p>
+
             <div className="breakdown">
-              <div><span>{money(nightly)} x {nights} noites</span><span>{money(subtotal)}</span></div>
-              <div><span>Taxa de limpeza</span><span>{money(cleaning)}</span></div>
-              <div><span>Taxa de serviço</span><span>{money(service)}</span></div>
-              <div className="total"><strong>Total</strong><strong>{money(total)}</strong></div>
+              <div className="breakdown-row">
+                <span>{money(nightly)} x {nights} {nights === 1 ? "noite" : "noites"}</span>
+                <span>{money(subtotal)}</span>
+              </div>
+              <div className="breakdown-row">
+                <span>Taxa de limpeza</span>
+                <span>{money(cleaning)}</span>
+              </div>
+              <div className="breakdown-row">
+                <span>Taxa de serviço do Airbnb</span>
+                <span>{money(service)}</span>
+              </div>
+              <div className="breakdown-row total">
+                <strong>Total</strong>
+                <strong>{money(total)}</strong>
+              </div>
             </div>
+
             <div className="payment-badge">
               <span className="mp-logo">MP</span>
               <span>Pix e cartões via Mercado Pago</span>
+            </div>
+
+            <div className="host-preview">
+              <div className="host-avatar-small" aria-hidden="true">M</div>
+              <div>
+                <strong>Anfitrião: Marcelo</strong>
+                <span>Superhost · 5 anos hospedando</span>
+              </div>
+            </div>
+
+            <div className="policies">
+              <div className="policy-item">
+                <Check size={16} aria-hidden="true" />
+                <span>Cancelamento grátis até 48h antes do check-in</span>
+              </div>
+              <div className="policy-item">
+                <Check size={16} aria-hidden="true" />
+                <span>Suporte 24h durante a estadia</span>
+              </div>
             </div>
           </aside>
         </div>
@@ -344,7 +453,10 @@ export default function Home() {
           <button className="modal-close" onClick={() => { setSelectedPhoto(null); setShowAllPhotos(false); }} aria-label="Fechar galeria"><X /></button>
           {showAllPhotos ? (
             <div className="all-photos" onClick={e => e.stopPropagation()}>
-              <h2>Todas as fotos</h2>
+              <div className="all-photos-header">
+                <h2>Todas as {photos.length} fotos</h2>
+                <button className="close-all-photos" onClick={() => setShowAllPhotos(false)} aria-label="Fechar">Fechar</button>
+              </div>
               <div className="all-photos-grid">
                 {photos.map((photo, index) => (
                   <button key={photo.src} onClick={() => { setShowAllPhotos(false); setSelectedPhoto(index); }}>
