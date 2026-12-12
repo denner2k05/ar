@@ -838,6 +838,7 @@ a {
 
 .date-field {
   flex: 1;
+  min-width: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -848,12 +849,6 @@ a {
   flex-direction: column;
   gap: 6px;
   flex: 1;
-}
-
-.date-field label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .date-field label span {
