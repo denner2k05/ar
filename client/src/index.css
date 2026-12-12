@@ -859,15 +859,19 @@ a {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .date-input-wrapper svg {
   position: absolute;
   left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 18px;
   height: 18px;
   color: var(--muted);
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 .date-input-wrapper input {
@@ -924,15 +928,19 @@ a {
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .guest-select-wrapper svg {
   position: absolute;
   left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 18px;
   height: 18px;
   color: var(--muted);
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 .guest-select-wrapper select {
@@ -954,13 +962,17 @@ a {
   box-shadow: 0 0 0 3px var(--airbnb-red-light);
 }
 
+.guest-select-wrapper > svg:last-of-type,
 .guest-select-wrapper .chevron-down {
   position: absolute;
   right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 18px;
   height: 18px;
   color: var(--muted);
   pointer-events: none;
+  flex-shrink: 0;
 }
 
 /* Reserve Button */
