@@ -21,20 +21,19 @@ import {
   X,
 } from "lucide-react";
 
-function StaylyLogo({ size = 24, strokeWidth = 2, className = "" }) {
+function AirbnbLogo({ size = 24, strokeWidth = 2, className = "" }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="0 0 132 132"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <rect x="10" y="10" width="80" height="80" rx="16" stroke="currentColor" strokeWidth={strokeWidth} />
       <path
-        d="M50 25 L50 55 M35 40 L50 55 L65 40"
+        d="M66 12C38.5 12 16.5 34 16.5 61.5C16.5 77.5 32.5 90.5 47.5 99.5L66 120L84.5 99.5C99.5 90.5 115.5 77.5 115.5 61.5C115.5 34 93.5 12 66 12Z"
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
@@ -114,12 +113,12 @@ export default function Home() {
   };
 
   return (
-    <div className="stayly-app">
+    <div className="airbnb-app">
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#top" aria-label="Stayly início">
-            <span className="brand-mark"><StaylyLogo size={17} strokeWidth={2.5} /></span>
-            <span>Stayly</span>
+          <a className="brand" href="#top" aria-label="Airbnb início">
+            <span className="brand-mark"><AirbnbLogo size={17} strokeWidth={2.5} /></span>
+            <span>Airbnb</span>
           </a>
           <nav className="main-nav" aria-label="Navegação principal">
             <a href="#stay">Acomodações</a>
@@ -326,6 +325,12 @@ export default function Home() {
           </aside>
         </div>
       </main>
+
+      <footer className="airbnb-footer" role="contentinfo">
+        <div className="footer-content">
+          <p className="academic-notice">Protótipo acadêmico de TCC — não afiliado ao Airbnb.</p>
+        </div>
+      </footer>
 
       {notice && (
         <div className="toast" role="status" aria-live="polite">

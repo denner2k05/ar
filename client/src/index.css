@@ -6,9 +6,9 @@
   color: #222;
   background: #fff;
   font-synthesis: none;
-  --stayly-coral: #FF385C;
-  --stayly-coral-hover: #E31C5F;
-  --stayly-coral-light: #FFEBEE;
+  --airbnb-red: #FF385C;
+  --airbnb-red-hover: #E31C5F;
+  --airbnb-red-light: #FFEBEE;
   --ink: #222;
   --muted: #717171;
   --line: #DDDDDD;
@@ -78,10 +78,10 @@ a {
 }
 
 /* =============================================================================
-   Stayly App Layout
+   Airbnb App Layout
    ============================================================================= */
 
-.stayly-app {
+.airbnb-app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -111,7 +111,7 @@ a {
 .brand {
   display: flex;
   align-items: center;
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
   flex-shrink: 0;
   gap: 8px;
   font-size: 20px;
@@ -144,8 +144,8 @@ a {
 }
 
 .main-nav a:hover {
-  color: var(--stayly-coral);
-  border-bottom-color: var(--stayly-coral);
+  color: var(--airbnb-red);
+  border-bottom-color: var(--airbnb-red);
 }
 
 .header-actions {
@@ -166,7 +166,7 @@ a {
 
 .host-link:hover {
   background: var(--soft);
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
 }
 
 .profile-button {
@@ -182,7 +182,7 @@ a {
 
 .profile-button:hover {
   background: var(--soft);
-  border-color: var(--stayly-coral);
+  border-color: var(--airbnb-red);
 }
 
 /* Searchbar */
@@ -244,7 +244,7 @@ a {
   width: 56px;
   height: 56px;
   border-radius: 999px;
-  background: var(--stayly-coral);
+  background: var(--airbnb-red);
   color: #fff;
   display: flex;
   align-items: center;
@@ -255,7 +255,7 @@ a {
 }
 
 .search-button:hover {
-  background: var(--stayly-coral-hover);
+  background: var(--airbnb-red-hover);
   transform: scale(1.02);
 }
 
@@ -290,7 +290,7 @@ a {
 }
 
 .eyebrow svg {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
   flex-shrink: 0;
 }
 
@@ -323,8 +323,8 @@ a {
 
 .title-actions button:hover {
   background: var(--soft);
-  border-color: var(--stayly-coral);
-  color: var(--stayly-coral);
+  border-color: var(--airbnb-red);
+  color: var(--airbnb-red);
 }
 
 /* Gallery */
@@ -466,7 +466,7 @@ a {
 }
 
 .rating span {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
   font-size: 18px;
 }
 
@@ -482,13 +482,13 @@ a {
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: var(--stayly-coral-light);
+  background: var(--airbnb-red-light);
   border-radius: 16px;
   margin-bottom: 32px;
 }
 
 .favorite-banner svg {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
   flex-shrink: 0;
 }
 
@@ -520,7 +520,7 @@ a {
 }
 
 .score span {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
 }
 
 /* Host Section */
@@ -592,12 +592,12 @@ a {
 }
 
 .highlight-grid > div:hover {
-  border-color: var(--stayly-coral);
-  background: var(--stayly-coral-light);
+  border-color: var(--airbnb-red);
+  background: var(--airbnb-red-light);
 }
 
 .highlight-grid svg {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -606,7 +606,7 @@ a {
   display: block;
   font-size: 14px;
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 4px.
 }
 
 .highlight-grid p {
@@ -625,14 +625,14 @@ a {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.2px;
-  margin: 0 0 12px;
+  margin: 0 0 12px.
 }
 
 .description p {
   font-size: 15px;
   line-height: 1.7;
   color: #444;
-  margin: 0 0 16px;
+  margin: 0 0 16px.
 }
 
 .text-link {
@@ -640,307 +640,327 @@ a {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 600.
   color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 16px;
-  transition: all 0.2s ease;
+  border: 1px solid var(--line).
+  border-radius: 8px.
+  padding: 8px 16px.
+  transition: all 0.2s ease.
 }
 
 .text-link:hover {
-  background: var(--soft);
-  border-color: var(--stayly-coral);
-  color: var(--stayly-coral);
+  background: var(--soft).
+  border-color: var(--airbnb-red).
+  color: var(--airbnb-red).
 }
 
 /* Amenity List */
 .amenity-list {
-  margin-bottom: 32px;
+  margin-bottom: 32px.
 }
 
 .amenity-list h2 {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
-  margin: 0 0 16px;
+  font-size: 20px.
+  font-weight: 700.
+  letter-spacing: -0.2px.
+  margin: 0 0 16px.
 }
 
 .amenity-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  display: flex.
+  flex-wrap: wrap.
+  gap: 16px.
 }
 
 .amenity-items span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
+  display: flex.
+  align-items: center.
+  gap: 8px.
+  font-size: 14px.
+  font-weight: 500.
+  color: var(--ink).
 }
 
 .amenity-items svg {
-  color: var(--stayly-coral);
-  flex-shrink: 0;
+  color: var(--airbnb-red).
+  flex-shrink: 0.
 }
 
 /* Booking Card / Sidebar */
 .booking-card {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-  background: #fff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  position: sticky;
-  top: 96px;
-  height: fit-content;
+  border: 1px solid var(--line).
+  border-radius: 16px.
+  padding: 24px.
+  background: #fff.
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08).
+  position: sticky.
+  top: 96px.
+  height: fit-content.
 }
 
 .price-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
+  display: flex.
+  justify-content: space-between.
+  align-items: flex-start.
+  margin-bottom: 20px.
+  padding-bottom: 20px.
+  border-bottom: 1px solid var(--line).
 }
 
 .price-line span:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: flex.
+  flex-direction: column.
+  gap: 2px.
 }
 
 .price-line b {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 24px.
+  font-weight: 700.
 }
 
 .price-line .muted {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
+  display: flex.
+  align-items: center.
+  gap: 6px.
+  font-size: 14px.
+  font-weight: 500.
+  color: var(--muted).
 }
 
 .price-line .muted svg {
-  color: var(--stayly-coral);
+  color: var(--airbnb-red).
 }
 
 /* Dates */
 .date-box {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
+  display: flex.
+  gap: 12px.
+  margin-bottom: 16px.
 }
 
 .date-box label {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex: 1.
+  display: flex.
+  flex-direction: column.
+  gap: 6px.
 }
 
 .date-box label span {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 12px.
+  font-weight: 600.
+  color: var(--muted).
+  text-transform: uppercase.
+  letter-spacing: 0.5px.
 }
 
 .date-box input {
-  width: 100%;
-  padding: 12px 12px 12px 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 15px;
-  color: var(--ink);
-  background: #fff;
-  transition: all 0.2s ease;
+  width: 100%.
+  padding: 12px 12px 12px 44px.
+  border: 1px solid var(--line).
+  border-radius: 8px.
+  font-size: 15px.
+  color: var(--ink).
+  background: #fff.
+  transition: all 0.2s ease.
 }
 
 .date-box input:focus {
-  outline: none;
-  border-color: var(--stayly-coral);
-  box-shadow: 0 0 0 3px var(--stayly-coral-light);
+  outline: none.
+  border-color: var(--airbnb-red).
+  box-shadow: 0 0 0 3px var(--airbnb-red-light).
 }
 
 /* Guests */
 .guest-box {
-  margin-bottom: 20px;
+  margin-bottom: 20px.
 }
 
 .guest-box label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
+  display: flex.
+  align-items: center.
+  gap: 8px.
+  width: 100%.
 }
 
 .guest-box label span {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 12px.
+  font-weight: 600.
+  color: var(--muted).
+  text-transform: uppercase.
+  letter-spacing: 0.5px.
 }
 
 .guest-box select {
-  flex: 1;
-  padding: 12px 44px 12px 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 15px;
-  color: var(--ink);
-  background: #fff;
-  appearance: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  flex: 1.
+  padding: 12px 44px 12px 44px.
+  border: 1px solid var(--line).
+  border-radius: 8px.
+  font-size: 15px.
+  color: var(--ink).
+  background: #fff.
+  appearance: none.
+  cursor: pointer.
+  transition: all 0.2s ease.
 }
 
 .guest-box select:focus {
-  outline: none;
-  border-color: var(--stayly-coral);
-  box-shadow: 0 0 0 3px var(--stayly-coral-light);
+  outline: none.
+  border-color: var(--airbnb-red).
+  box-shadow: 0 0 0 3px var(--airbnb-red-light).
 }
 
 /* Reserve Button */
 .reserve-button {
-  width: 100%;
-  background: var(--stayly-coral);
-  color: #fff;
-  border-radius: 8px;
-  padding: 14px 20px;
-  font-weight: 700;
-  font-size: 16px;
-  transition: all 0.2s ease;
-  margin-bottom: 10px;
+  width: 100%.
+  background: var(--airbnb-red).
+  color: #fff.
+  border-radius: 8px.
+  padding: 14px 20px.
+  font-weight: 700.
+  font-size: 16px.
+  transition: all 0.2s ease.
+  margin-bottom: 10px.
 }
 
 .reserve-button:hover:not(:disabled) {
-  background: var(--stayly-coral-hover);
+  background: var(--airbnb-red-hover).
 }
 
 .reserve-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  opacity: 0.6.
+  cursor: not-allowed.
 }
 
 .no-charge {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 20px;
+  text-align: center.
+  font-size: 13px.
+  color: var(--muted).
+  margin: 0 0 20px.
 }
 
 /* Price Breakdown */
 .breakdown {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  margin-bottom: 20px;
+  border-top: 1px solid var(--line).
+  padding-top: 16px.
+  margin-bottom: 20px.
 }
 
 .breakdown > div {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  font-size: 14px;
-  color: var(--ink);
+  display: flex.
+  justify-content: space-between.
+  padding: 8px 0.
+  font-size: 14px.
+  color: var(--ink).
 }
 
 .breakdown > div span:first-child {
-  color: var(--muted);
+  color: var(--muted).
 }
 
 .breakdown > div.total {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  margin-top: 8px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
+  border-top: 1px solid var(--line).
+  padding-top: 16px.
+  margin-top: 8px.
+  font-size: 15px.
+  font-weight: 700.
+  color: var(--ink).
 }
 
 /* Payment Info */
 .payment-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: #F0F7FF;
-  border-radius: 8px;
-  margin-bottom: 12px;
+  display: flex.
+  align-items: center.
+  gap: 10px.
+  padding: 12px.
+  background: #F0F7FF.
+  border-radius: 8px.
+  margin-bottom: 12px.
 }
 
 .mp-logo {
-  font-size: 11px;
-  font-weight: 800;
-  background: #009EE3;
-  color: #fff;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  font-size: 11px.
+  font-weight: 800.
+  background: #009EE3.
+  color: #fff.
+  border-radius: 50%.
+  width: 24px.
+  height: 24px.
+  display: grid.
+  place-items: center.
+  flex-shrink: 0.
 }
 
 .payment-badge span:last-child {
-  font-size: 12px;
-  color: #475569;
-  font-weight: 500;
+  font-size: 12px.
+  color: #475569.
+  font-weight: 500.
+}
+
+/* Footer / Academic Disclaimer */
+.airbnb-footer {
+  background: var(--soft).
+  border-top: 1px solid var(--line).
+  margin-top: 48px.
+  padding: 24px 48px.
+}
+
+.footer-content {
+  max-width: 1340px.
+  margin: 0 auto.
+  text-align: center.
+}
+
+.academic-notice {
+  font-size: 13px.
+  color: var(--muted).
+  margin: 0.
 }
 
 /* Toast */
 .toast {
-  position: fixed;
-  z-index: 200;
-  right: 24px;
-  bottom: 24px;
-  background: #222;
-  color: #fff;
-  padding: 14px 16px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-  animation: slideIn 0.3s ease;
+  position: fixed.
+  z-index: 200.
+  right: 24px.
+  bottom: 24px.
+  background: #222.
+  color: #fff.
+  padding: 14px 16px.
+  border-radius: 12px.
+  display: flex.
+  align-items: center.
+  gap: 14px.
+  font-size: 14px.
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2).
+  animation: slideIn 0.3s ease.
 }
 
 @keyframes slideIn {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 0.
+    transform: translateY(20px).
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 1.
+    transform: translateY(0).
   }
 }
 
 .toast button {
-  color: #fff;
-  padding: 4px;
-  display: flex;
+  color: #fff.
+  padding: 4px.
+  display: flex.
 }
 
 /* Modal Backdrop */
 .modal-backdrop {
-  position: fixed;
-  z-index: 150;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: grid;
-  place-items: center;
-  padding: 32px;
-  animation: fadeIn 0.2s ease;
+  position: fixed.
+  z-index: 150.
+  inset: 0.
+  background: rgba(0, 0, 0, 0.5).
+  display: grid.
+  place-items: center.
+  padding: 32px.
+  animation: fadeIn 0.2s ease.
 }
 
 @keyframes fadeIn {
@@ -949,137 +969,137 @@ a {
 }
 
 .modal-close {
-  position: fixed;
-  right: 32px;
-  top: 32px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  transition: all 0.2s ease;
-  z-index: 10;
+  position: fixed.
+  right: 32px.
+  top: 32px.
+  width: 44px.
+  height: 44px.
+  border-radius: 50%.
+  background: #fff.
+  display: flex.
+  align-items: center.
+  justify-content: center.
+  color: var(--ink).
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15).
+  transition: all 0.2s ease.
+  z-index: 10.
 }
 
 .modal-close:hover {
-  background: var(--soft);
-  transform: scale(1.05);
+  background: var(--soft).
+  transform: scale(1.05).
 }
 
 .modal-close svg {
-  width: 24px;
-  height: 24px;
+  width: 24px.
+  height: 24px.
 }
 
 /* Lightbox */
 .lightbox {
-  position: relative;
-  max-width: 960px;
-  width: 100%;
-  max-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  border-radius: 16px;
-  overflow: hidden;
+  position: relative.
+  max-width: 960px.
+  width: 100%.
+  max-height: 85vh.
+  display: flex.
+  align-items: center.
+  justify-content: center.
+  background: #000.
+  border-radius: 16px.
+  overflow: hidden.
 }
 
 .lightbox img {
-  max-width: 100%;
-  max-height: 85vh;
-  object-fit: contain;
+  max-width: 100%.
+  max-height: 85vh.
+  object-fit: contain.
 }
 
 .lightbox button {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  transition: all 0.2s ease;
-  z-index: 10;
+  position: absolute.
+  top: 50%.
+  transform: translateY(-50%).
+  width: 48px.
+  height: 48px.
+  border-radius: 50%.
+  background: #fff.
+  display: flex.
+  align-items: center.
+  justify-content: center.
+  color: var(--ink).
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2).
+  transition: all 0.2s ease.
+  z-index: 10.
 }
 
 .lightbox button:hover {
-  background: var(--soft);
-  transform: translateY(-50%) scale(1.1);
+  background: var(--soft).
+  transform: translateY(-50%) scale(1.1).
 }
 
 .lightbox .prev {
-  left: 16px;
+  left: 16px.
 }
 
 .lightbox .next {
-  right: 16px;
+  right: 16px.
 }
 
 .lightbox > span {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #fff;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 8px 16px;
-  border-radius: 24px;
-  font-size: 14px;
-  font-weight: 500;
+  position: absolute.
+  bottom: 20px.
+  left: 50%.
+  transform: translateX(-50%).
+  color: #fff.
+  background: rgba(0, 0, 0, 0.6).
+  padding: 8px 16px.
+  border-radius: 24px.
+  font-size: 14px.
+  font-weight: 500.
 }
 
 /* All Photos */
 .all-photos {
-  background: #fff;
-  border-radius: 16px;
-  max-width: 1040px;
-  width: 100%;
-  max-height: 90vh;
-  overflow: auto;
-  padding: 24px;
+  background: #fff.
+  border-radius: 16px.
+  max-width: 1040px.
+  width: 100%.
+  max-height: 90vh.
+  overflow: auto.
+  padding: 24px.
 }
 
 .all-photos h2 {
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0 0 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  font-size: 20px.
+  font-weight: 700.
+  margin: 0 0 20px.
+  padding-bottom: 16px.
+  border-bottom: 1px solid var(--line).
 }
 
 .all-photos-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  display: grid.
+  grid-template-columns: repeat(4, 1fr).
+  gap: 8px.
 }
 
 .all-photos-grid button {
-  aspect-ratio: 4/3;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  padding: 0;
+  aspect-ratio: 4/3.
+  border-radius: 12px.
+  overflow: hidden.
+  position: relative.
+  padding: 0.
 }
 
 .all-photos-grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+  width: 100%.
+  height: 100%.
+  object-fit: cover.
+  transition: transform 0.3s ease.
 }
 
 .all-photos-grid button:hover img {
-  transform: scale(1.05);
+  transform: scale(1.05).
 }
 
 /* =============================================================================
@@ -1088,262 +1108,270 @@ a {
 
 @media (max-width: 1280px) {
   .topbar-inner {
-    padding: 0 40px;
+    padding: 0 40px.
   }
 
   .searchbar-wrap {
-    padding: 12px 40px;
+    padding: 12px 40px.
   }
 
   .container {
-    padding: 0 40px;
+    padding: 0 40px.
   }
 
   .content-grid {
-    gap: 64px;
+    gap: 64px.
+  }
+
+  .airbnb-footer {
+    padding: 24px 40px.
   }
 }
 
 @media (max-width: 1100px) {
   .content-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: 1fr.
+    gap: 32px.
   }
 
   .booking-card {
-    position: static;
-    max-width: 440px;
-    margin: 0 auto;
+    position: static.
+    max-width: 440px.
+    margin: 0 auto.
   }
 
   .gallery {
-    height: 400px;
+    height: 400px.
   }
 }
 
 @media (max-width: 900px) {
   .main-nav {
-    display: none;
+    display: none.
   }
 
   .host-link {
-    display: none;
+    display: none.
   }
 
   .topbar-inner {
-    padding: 0 24px;
+    padding: 0 24px.
   }
 
   .searchbar-wrap {
-    padding: 12px 24px;
+    padding: 12px 24px.
   }
 
   .container {
-    padding: 0 24px;
+    padding: 0 24px.
   }
 
   .gallery {
-    height: 360px;
+    height: 360px.
   }
 
   .title-row h1 {
-    font-size: 22px;
+    font-size: 22px.
   }
 
   .highlight-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr.
   }
 
   .all-photos-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr).
+  }
+
+  .airbnb-footer {
+    padding: 24px 24px.
   }
 }
 
 @media (max-width: 768px) {
   .topbar {
-    height: 60px;
+    height: 60px.
   }
 
   .searchbar-wrap {
-    top: 60px;
-    padding: 12px 16px;
+    top: 60px.
+    padding: 12px 16px.
   }
 
   .container {
-    padding: 0 16px;
+    padding: 0 16px.
   }
 
   .title-row {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: column.
+    gap: 16px.
   }
 
   .title-actions {
-    width: 100%;
-    justify-content: space-between;
+    width: 100%.
+    justify-content: space-between.
   }
 
   .title-actions button {
-    flex: 1;
-    justify-content: center;
+    flex: 1.
+    justify-content: center.
   }
 
   .gallery {
-    grid-template-columns: 1fr;
-    grid-template-rows: 2fr 1fr 1fr;
-    height: auto;
-    border-radius: 12px;
+    grid-template-columns: 1fr.
+    grid-template-rows: 2fr 1fr 1fr.
+    height: auto.
+    border-radius: 12px.
   }
 
   .gallery-main {
-    grid-row: auto;
-    aspect-ratio: 16/9;
-    border-radius: 12px;
+    grid-row: auto.
+    aspect-ratio: 16/9.
+    border-radius: 12px.
   }
 
   .gallery-side {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 4px;
+    grid-template-columns: 1fr 1fr.
+    grid-template-rows: 1fr 1fr.
+    gap: 4px.
   }
 
   .gallery-tile {
-    border-radius: 10px;
+    border-radius: 10px.
   }
 
   .gallery-tile-last {
-    grid-column: span 2;
+    grid-column: span 2.
   }
 
   .intro {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: column.
+    gap: 16px.
   }
 
   .rating {
-    width: 100%;
-    justify-content: space-between;
+    width: 100%.
+    justify-content: space-between.
   }
 
   .favorite-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
+    flex-direction: column.
+    align-items: flex-start.
+    text-align: left.
   }
 
   .score {
-    align-self: flex-end;
+    align-self: flex-end.
   }
 
   .host-section {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
+    flex-direction: column.
+    align-items: flex-start.
+    text-align: left.
   }
 
   .highlight-grid > div {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: column.
+    gap: 8px.
   }
 
   .amenity-items span {
-    flex: 1;
-    min-width: calc(50% - 8px);
+    flex: 1.
+    min-width: calc(50% - 8px).
   }
 
   .date-box {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: column.
+    gap: 16px.
   }
 
   .guest-box label {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: column.
+    align-items: flex-start.
+    gap: 8px.
   }
 
   .guest-box select {
-    width: 100%;
+    width: 100%.
   }
 
   .all-photos-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr).
   }
 
   .modal-backdrop {
-    padding: 16px;
+    padding: 16px.
   }
 
   .modal-close {
-    right: 16px;
-    top: 16px;
-    width: 40px;
-    height: 40px;
+    right: 16px.
+    top: 16px.
+    width: 40px.
+    height: 40px.
   }
 
   .lightbox button {
-    width: 40px;
-    height: 40px;
+    width: 40px.
+    height: 40px.
   }
 
   .lightbox .prev {
-    left: 8px;
+    left: 8px.
   }
 
   .lightbox .next {
-    right: 8px;
+    right: 8px.
   }
 }
 
 @media (max-width: 600px) {
   .searchbar {
-    flex-direction: column;
-    border-radius: 16px;
+    flex-direction: column.
+    border-radius: 16px.
   }
 
   .search-segment {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    padding: 12px 16px;
-    min-width: auto;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    border-right: none.
+    border-bottom: 1px solid var(--line).
+    padding: 12px 16px.
+    min-width: auto.
+    flex-direction: row.
+    justify-content: space-between.
+    align-items: center.
   }
 
   .search-segment:last-of-type {
-    border-bottom: none;
+    border-bottom: none.
   }
 
   .search-segment span {
-    margin-bottom: 0;
+    margin-bottom: 0.
   }
 
   .search-button {
-    align-self: flex-end;
-    margin: 0 16px 16px;
-    width: 48px;
-    height: 48px;
+    align-self: flex-end.
+    margin: 0 16px 16px.
+    width: 48px.
+    height: 48px.
   }
 
   .gallery-main {
-    aspect-ratio: 4/3;
+    aspect-ratio: 4/3.
   }
 
   .gallery-tile-last {
-    grid-column: auto;
+    grid-column: auto.
   }
 
   .gallery-side {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr.
   }
 
   .amenity-items span {
-    flex: 1 0 100%;
-    min-width: auto;
+    flex: 1 0 100%.
+    min-width: auto.
   }
 
   .all-photos-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr.
   }
 }
