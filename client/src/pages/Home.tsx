@@ -115,6 +115,7 @@ const nightsBetween = (start: string, end: string) => {
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const formatDate = (dateStr: string) => new Date(dateStr + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+const formatDateShort = (dateStr: string) => new Date(dateStr + "T00:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
 const todayISO = () => new Date().toISOString().split("T")[0];
 
@@ -124,7 +125,9 @@ function DatePicker({
   onChange,
   min,
   max,
-  placeholder = "dd/mm/aaaa",
+  placeholder = "Adicionar data",
+  otherValue,
+  isStart,
 }: {
   label: string;
   value: string;
@@ -132,9 +135,14 @@ function DatePicker({
   min?: string;
   max?: string;
   placeholder?: string;
+  otherValue?: string;
+  isStart: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const [viewMonth, setViewMonth] = useState(() => value ? new Date(value + "T00:00:00") : new Date());
+  const [viewMonth, setViewMonth] = useState(() => {
+    const base = value ? new Date(value + "T00:00:00") : (otherValue ? new Date(otherValue + "T00:00:00") : new Date());
+    return new Date(base.getFullYear(), base.getMonth(), 1);
+  });
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -157,51 +165,91 @@ function DatePicker({
   const prevMonth = () => setViewMonth(d => new Date(d.getFullYear(), d.getMonth() - 1, 1));
   const nextMonth = () => setViewMonth(d => new Date(d.getFullYear(), d.getMonth() + 1, 1));
 
-  const selectDay = (day: number) => {
-    const selected = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+  const selectDay = (day: number, monthOffset: number = 0) => {
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
+    const selected = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), day);
     if (selected < minDate || (maxDate && selected > maxDate)) return;
     const iso = selected.toISOString().split("T")[0];
     onChange(iso);
     setOpen(false);
   };
 
-  const isSelected = (day: number) => {
+  const isSelected = (day: number, monthOffset: number = 0) => {
     if (!value) return false;
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
     const selected = new Date(value + "T00:00:00");
     return selected.getDate() === day &&
-      selected.getMonth() === viewMonth.getMonth() &&
-      selected.getFullYear() === viewMonth.getFullYear();
+      selected.getMonth() === targetMonth.getMonth() &&
+      selected.getFullYear() === targetMonth.getFullYear();
   };
 
-  const isInRange = (day: number) => {
+  const isInRange = (day: number, monthOffset: number = 0) => {
+    if (!value || !otherValue) return false;
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
+    const current = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), day);
+    const start = new Date(value + "T00:00:00");
+    const end = new Date(otherValue + "T00:00:00");
+    const rangeStart = isStart ? start : end;
+    const rangeEnd = isStart ? end : start;
+    return current > rangeStart && current < rangeEnd;
+  };
+
+  const isRangeStart = (day: number, monthOffset: number = 0) => {
     if (!value) return false;
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
     const selected = new Date(value + "T00:00:00");
-    const current = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
-    return current > selected && current < new Date(); // simplified
+    return selected.getDate() === day &&
+      selected.getMonth() === targetMonth.getMonth() &&
+      selected.getFullYear() === targetMonth.getFullYear();
   };
 
-  const isDisabled = (day: number) => {
-    const current = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+  const isRangeEnd = (day: number, monthOffset: number = 0) => {
+    if (!otherValue) return false;
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
+    const selected = new Date(otherValue + "T00:00:00");
+    return selected.getDate() === day &&
+      selected.getMonth() === targetMonth.getMonth() &&
+      selected.getFullYear() === targetMonth.getFullYear();
+  };
+
+  const isDisabled = (day: number, monthOffset: number = 0) => {
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
+    const current = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), day);
     if (current < minDate) return true;
     if (maxDate && current > maxDate) return true;
     return false;
   };
 
-  const monthName = viewMonth.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  const isToday = (day: number, monthOffset: number = 0) => {
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + monthOffset, 1);
+    const current = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), day);
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    return current.getTime() === today.getTime();
+  };
 
-  const renderDays = () => {
+  const monthName = (offset: number) => {
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + offset, 1);
+    return targetMonth.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  };
+
+  const renderMonth = (offset: number) => {
+    const targetMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + offset, 1);
+    const firstDay = firstDayOfMonth(targetMonth);
+    const totalDays = daysInMonth(targetMonth);
+    const prevMonthDays = daysInMonth(new Date(targetMonth.getFullYear(), targetMonth.getMonth(), 0));
     const days: React.ReactNode[] = [];
-    const firstDay = firstDayOfMonth(viewMonth);
-    const totalDays = daysInMonth(viewMonth);
-    const prevMonthDays = daysInMonth(new Date(viewMonth.getFullYear(), viewMonth.getMonth(), 0));
+
+    // Weekday headers
+    const weekdays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
     // Previous month trailing days
     for (let i = firstDay - 1; i >= 0; i--) {
       const day = prevMonthDays - i;
-      const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, day);
+      const date = new Date(targetMonth.getFullYear(), targetMonth.getMonth() - 1, day);
       days.push(
         <button
-          key={`prev-${day}`}
+          key={`prev-${offset}-${day}`}
           className="calendar-day disabled"
           disabled
           aria-label={date.toLocaleDateString("pt-BR")}
@@ -213,16 +261,19 @@ function DatePicker({
 
     // Current month days
     for (let day = 1; day <= totalDays; day++) {
-      const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
-      const disabled = isDisabled(day);
-      const selected = isSelected(day);
-      const today = date.toDateString() === new Date().toDateString();
+      const date = new Date(targetMonth.getFullYear(), targetMonth.getMonth(), day);
+      const disabled = isDisabled(day, offset);
+      const selected = isSelected(day, offset);
+      const inRange = isInRange(day, offset);
+      const rangeStart = isRangeStart(day, offset);
+      const rangeEnd = isRangeEnd(day, offset);
+      const today = isToday(day, offset);
 
       days.push(
         <button
-          key={day}
-          className={`calendar-day ${selected ? "selected" : ""} ${today ? "today" : ""} ${disabled ? "disabled" : ""}`}
-          onClick={() => !disabled && selectDay(day)}
+          key={`${offset}-${day}`}
+          className={`calendar-day ${selected ? "selected" : ""} ${inRange ? "in-range" : ""} ${rangeStart ? "range-start" : ""} ${rangeEnd ? "range-end" : ""} ${today ? "today" : ""} ${disabled ? "disabled" : ""}`}
+          onClick={() => !disabled && selectDay(day, offset)}
           disabled={disabled}
           aria-label={date.toLocaleDateString("pt-BR")}
           aria-selected={selected}
@@ -236,10 +287,10 @@ function DatePicker({
     const nextMonthStart = 7 - ((firstDay + totalDays) % 7);
     if (nextMonthStart < 7) {
       for (let day = 1; day <= nextMonthStart; day++) {
-        const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, day);
+        const date = new Date(targetMonth.getFullYear(), targetMonth.getMonth() + 1, day);
         days.push(
           <button
-            key={`next-${day}`}
+            key={`next-${offset}-${day}`}
             className="calendar-day disabled"
             disabled
             aria-label={date.toLocaleDateString("pt-BR")}
@@ -250,33 +301,51 @@ function DatePicker({
       }
     }
 
-    return days;
+    return (
+      <div className="calendar-month">
+        <div className="calendar-month-title">{monthName(offset)}</div>
+        <div className="calendar-weekdays">
+          {weekdays.map(d => <span key={d}>{d}</span>)}
+        </div>
+        <div className="calendar-grid">{days}</div>
+      </div>
+    );
   };
 
-  const displayValue = value ? formatDate(value) : placeholder;
+  const displayValue = value ? formatDateShort(value) : placeholder;
 
   return (
     <div className="custom-date-picker" ref={ref}>
-      <div className="date-trigger" onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className={`date-trigger ${!value ? "empty" : ""}`}
+        onClick={() => setOpen(!open)}
+        aria-label={`${label}: ${value ? formatDate(value) : "não selecionado"}`}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+      >
         <span className="date-label">{label}</span>
         <span className={`date-value ${!value ? "placeholder" : ""}`}>
           {displayValue}
           <Calendar size={18} className="calendar-icon" />
         </span>
-      </div>
+      </button>
       {open && (
         <div className="calendar-dropdown" role="dialog" aria-label={`Selecionar ${label.toLowerCase()}`}>
           <div className="calendar-header">
             <button className="calendar-nav" onClick={prevMonth} aria-label="Mês anterior"><ArrowLeft size={20} /></button>
-            <span className="calendar-title">{monthName}</span>
+            <span className="calendar-title">{monthName(0)} – {monthName(1)}</span>
             <button className="calendar-nav" onClick={nextMonth} aria-label="Próximo mês"><ArrowRight size={20} /></button>
           </div>
-          <div className="calendar-weekdays">
-            {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map(d => (
-              <span key={d}>{d}</span>
-            ))}
+          <div className="calendar-months">
+            {renderMonth(0)}
+            {renderMonth(1)}
           </div>
-          <div className="calendar-grid">{renderDays()}</div>
+          <div className="calendar-footer">
+            <button className="calendar-clear" onClick={() => { onChange(""); setOpen(false); }}>
+              Limpar
+            </button>
+          </div>
         </div>
       )}
     </div>
@@ -506,6 +575,8 @@ export default function Home() {
                   value={checkIn}
                   onChange={setCheckIn}
                   min={todayISO()}
+                  otherValue={checkOut}
+                  isStart={true}
                 />
               </div>
               <div className="date-divider" aria-hidden="true" />
@@ -515,6 +586,8 @@ export default function Home() {
                   value={checkOut}
                   onChange={setCheckOut}
                   min={checkIn}
+                  otherValue={checkIn}
+                  isStart={false}
                 />
               </div>
             </div>
