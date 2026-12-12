@@ -828,7 +828,7 @@ a {
 /* Date Picker Group */
 .date-picker-group {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0;
   margin-bottom: 16px;
   border: 1px solid var(--line);
@@ -839,6 +839,15 @@ a {
 .date-field {
   flex: 1;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-field label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
 }
 
 .date-field label {
@@ -900,8 +909,8 @@ a {
 
 .date-divider {
   width: 1px;
-  height: 64px;
   background: var(--line);
+  flex-shrink: 0;
 }
 
 /* Guest Picker */
