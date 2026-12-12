@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,6 +27,7 @@ import {
   AlertCircle,
   AlertTriangle,
   Lock,
+  Calendar,
 } from "lucide-react";
 
 function AirbnbLogo({ size = 24, strokeWidth = 2, className = "" }) {
@@ -114,6 +115,173 @@ const nightsBetween = (start: string, end: string) => {
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const formatDate = (dateStr: string) => new Date(dateStr + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+
+const todayISO = () => new Date().toISOString().split("T")[0];
+
+function DatePicker({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  placeholder = "dd/mm/aaaa",
+}: {
+  label: string;
+  value: string;
+  onChange: (date: string) => void;
+  min?: string;
+  max?: string;
+  placeholder?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [viewMonth, setViewMonth] = useState(() => value ? new Date(value + "T00:00:00") : new Date());
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const currentDate = new Date();
+  const minDate = min ? new Date(min + "T00:00:00") : new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const maxDate = max ? new Date(max + "T00:00:00") : null;
+
+  const daysInMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const firstDayOfMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+
+  const prevMonth = () => setViewMonth(d => new Date(d.getFullYear(), d.getMonth() - 1, 1));
+  const nextMonth = () => setViewMonth(d => new Date(d.getFullYear(), d.getMonth() + 1, 1));
+
+  const selectDay = (day: number) => {
+    const selected = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+    if (selected < minDate || (maxDate && selected > maxDate)) return;
+    const iso = selected.toISOString().split("T")[0];
+    onChange(iso);
+    setOpen(false);
+  };
+
+  const isSelected = (day: number) => {
+    if (!value) return false;
+    const selected = new Date(value + "T00:00:00");
+    return selected.getDate() === day &&
+      selected.getMonth() === viewMonth.getMonth() &&
+      selected.getFullYear() === viewMonth.getFullYear();
+  };
+
+  const isInRange = (day: number) => {
+    if (!value) return false;
+    const selected = new Date(value + "T00:00:00");
+    const current = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+    return current > selected && current < new Date(); // simplified
+  };
+
+  const isDisabled = (day: number) => {
+    const current = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+    if (current < minDate) return true;
+    if (maxDate && current > maxDate) return true;
+    return false;
+  };
+
+  const monthName = viewMonth.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+  const renderDays = () => {
+    const days: React.ReactNode[] = [];
+    const firstDay = firstDayOfMonth(viewMonth);
+    const totalDays = daysInMonth(viewMonth);
+    const prevMonthDays = daysInMonth(new Date(viewMonth.getFullYear(), viewMonth.getMonth(), 0));
+
+    // Previous month trailing days
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const day = prevMonthDays - i;
+      const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, day);
+      days.push(
+        <button
+          key={`prev-${day}`}
+          className="calendar-day disabled"
+          disabled
+          aria-label={date.toLocaleDateString("pt-BR")}
+        >
+          {day}
+        </button>
+      );
+    }
+
+    // Current month days
+    for (let day = 1; day <= totalDays; day++) {
+      const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+      const disabled = isDisabled(day);
+      const selected = isSelected(day);
+      const today = date.toDateString() === new Date().toDateString();
+
+      days.push(
+        <button
+          key={day}
+          className={`calendar-day ${selected ? "selected" : ""} ${today ? "today" : ""} ${disabled ? "disabled" : ""}`}
+          onClick={() => !disabled && selectDay(day)}
+          disabled={disabled}
+          aria-label={date.toLocaleDateString("pt-BR")}
+          aria-selected={selected}
+        >
+          {day}
+        </button>
+      );
+    }
+
+    // Next month leading days
+    const nextMonthStart = 7 - ((firstDay + totalDays) % 7);
+    if (nextMonthStart < 7) {
+      for (let day = 1; day <= nextMonthStart; day++) {
+        const date = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, day);
+        days.push(
+          <button
+            key={`next-${day}`}
+            className="calendar-day disabled"
+            disabled
+            aria-label={date.toLocaleDateString("pt-BR")}
+          >
+            {day}
+          </button>
+        );
+      }
+    }
+
+    return days;
+  };
+
+  const displayValue = value ? formatDate(value) : placeholder;
+
+  return (
+    <div className="custom-date-picker" ref={ref}>
+      <div className="date-trigger" onClick={() => setOpen(!open)}>
+        <span className="date-label">{label}</span>
+        <span className={`date-value ${!value ? "placeholder" : ""}`}>
+          {displayValue}
+          <Calendar size={18} className="calendar-icon" />
+        </span>
+      </div>
+      {open && (
+        <div className="calendar-dropdown" role="dialog" aria-label={`Selecionar ${label.toLowerCase()}`}>
+          <div className="calendar-header">
+            <button className="calendar-nav" onClick={prevMonth} aria-label="Mês anterior"><ArrowLeft size={20} /></button>
+            <span className="calendar-title">{monthName}</span>
+            <button className="calendar-nav" onClick={nextMonth} aria-label="Próximo mês"><ArrowRight size={20} /></button>
+          </div>
+          <div className="calendar-weekdays">
+            {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map(d => (
+              <span key={d}>{d}</span>
+            ))}
+          </div>
+          <div className="calendar-grid">{renderDays()}</div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Home() {
   const [checkIn, setCheckIn] = useState("2027-01-06");
@@ -333,35 +501,21 @@ export default function Home() {
 
             <div className="date-picker-group">
               <div className="date-field">
-                <label>
-                  <span>Check-in</span>
-                  <div className="date-input-wrapper">
-                    <input
-                      type="date"
-                      value={checkIn}
-                      onChange={e => setCheckIn(e.target.value)}
-                      min={new Date().toISOString().split("T")[0]}
-                      placeholder="dd/mm/aaaa"
-                    />
-                  </div>
-                  <span className="date-display">{formatDate(checkIn)}</span>
-                </label>
+                <DatePicker
+                  label="Check-in"
+                  value={checkIn}
+                  onChange={setCheckIn}
+                  min={todayISO()}
+                />
               </div>
               <div className="date-divider" aria-hidden="true" />
               <div className="date-field">
-                <label>
-                  <span>Checkout</span>
-                  <div className="date-input-wrapper">
-                    <input
-                      type="date"
-                      value={checkOut}
-                      min={checkIn}
-                      onChange={e => setCheckOut(e.target.value)}
-                      placeholder="dd/mm/aaaa"
-                    />
-                  </div>
-                  <span className="date-display">{formatDate(checkOut)}</span>
-                </label>
+                <DatePicker
+                  label="Checkout"
+                  value={checkOut}
+                  onChange={setCheckOut}
+                  min={checkIn}
+                />
               </div>
             </div>
 
