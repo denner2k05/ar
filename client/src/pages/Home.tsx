@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Bath,
   BedDouble,
-  CalendarDays,
   Check,
   ChevronDown,
   Heart,
@@ -337,7 +336,6 @@ export default function Home() {
                 <label>
                   <span>Check-in</span>
                   <div className="date-input-wrapper">
-                    <CalendarDays size={18} aria-hidden="true" />
                     <input
                       type="date"
                       value={checkIn}
@@ -354,7 +352,6 @@ export default function Home() {
                 <label>
                   <span>Checkout</span>
                   <div className="date-input-wrapper">
-                    <CalendarDays size={18} aria-hidden="true" />
                     <input
                       type="date"
                       value={checkOut}
