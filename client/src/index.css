@@ -113,18 +113,23 @@ a {
   align-items: center;
   color: var(--airbnb-red);
   flex-shrink: 0;
-  gap: 8px;
+  gap: 10px;
   font-size: 20px;
   font-weight: 700;
   text-decoration: none;
+  line-height: 1;
 }
 
 .brand:hover {
   opacity: 0.8;
 }
 
-.brand-mark {
+.brand-icon {
   flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .main-nav {
@@ -915,15 +920,12 @@ a {
 
 /* Calendar Dropdown */
 .calendar-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
+  position: fixed;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.1);
-  z-index: 50;
+  z-index: 1000;
   padding: 20px 24px;
   min-width: 580px;
   animation: fadeIn 0.15s ease;
