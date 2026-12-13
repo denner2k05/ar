@@ -460,7 +460,7 @@ export default function Home() {
     <div className="airbnb-app">
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#top" aria-label="Airbnb início">
+          <a className="brand" href="https://www.airbnb.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Airbnb Brasil">
             <img
               src="https://cdn-icons-png.flaticon.com/512/2111/2111320.png"
               alt=""
