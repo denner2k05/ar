@@ -610,7 +610,7 @@ export default function Home() {
         <div className="title-row">
           <div>
             <div className="eyebrow"><MapPin size={14} /> São Paulo, São Paulo, Brasil</div>
-            <h1>Casa acolhedora com piscina e churrasqueira</h1>
+            <h1>Casa na Praia com Piscina e Wifi</h1>
           </div>
           <div className="title-actions">
             <button aria-label="Compartilhar"><Share size={16} /> Compartilhar</button>
