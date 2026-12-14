@@ -175,8 +175,8 @@ a {
 }
 
 .profile-button {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
   display: flex;
@@ -188,6 +188,148 @@ a {
 .profile-button:hover {
   background: var(--soft);
   border-color: var(--airbnb-red);
+}
+
+/* Mobile menu button */
+.mobile-menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-menu-button:hover {
+  background: var(--soft);
+  border-color: var(--airbnb-red);
+}
+
+.mobile-menu-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--airbnb-red-light);
+  border-color: var(--airbnb-red);
+}
+
+/* Mobile Drawer */
+.mobile-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 110;
+  animation: fadeIn 0.2s ease;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 85vw;
+  background: #fff;
+  z-index: 120;
+  display: none;
+  flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-drawer-header .brand {
+  font-size: 18px;
+}
+
+.mobile-drawer-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-drawer-close:hover {
+  background: var(--soft);
+  border-color: var(--airbnb-red);
+}
+
+.mobile-drawer-nav {
+  flex: 1;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.mobile-drawer-nav a {
+  display: block;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  transition: all 0.2s ease;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-drawer-nav a:hover {
+  background: var(--soft);
+  border-color: var(--airbnb-red);
+  color: var(--airbnb-red);
+}
+
+.mobile-drawer-nav a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--airbnb-red-light);
+  border-color: var(--airbnb-red);
+}
+
+.mobile-drawer-actions {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-drawer-actions .host-link {
+  width: 100%;
+  justify-content: center;
+  padding: 14px 24px;
+  font-size: 16px;
+  border-radius: 12px;
+  min-height: 48px;
 }
 
 /* Searchbar */
@@ -1337,6 +1479,90 @@ a {
   flex-shrink: 0;
 }
 
+/* Mobile Booking Bar - Fixed bottom on mobile */
+.mobile-booking-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.mobile-booking-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  max-width: 100%;
+}
+
+.mobile-booking-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mobile-booking-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mobile-booking-total {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mobile-booking-reserve {
+  background: var(--airbnb-red);
+  color: #fff;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 16px;
+  min-height: 48px;
+  min-width: 140px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-booking-reserve:hover:not(:disabled) {
+  background: var(--airbnb-red-hover);
+}
+
+.mobile-booking-reserve:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mobile-booking-breakdown {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--line);
+  margin-top: -1px;
+}
+
+.mobile-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.mobile-breakdown-row span:first-child {
+  color: var(--muted);
+}
+
 /* Footer / Academic Disclaimer */
 .airbnb-footer {
   background: var(--soft);
@@ -1615,6 +1841,31 @@ a {
   }
 }
 
+@media (max-width: 1100px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .booking-card {
+    position: static;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .gallery {
+    height: 400px;
+  }
+
+  .amenity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .safety-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .main-nav {
     display: none;
@@ -1622,6 +1873,18 @@ a {
 
   .host-link {
     display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .mobile-drawer-backdrop {
+    display: block;
+  }
+
+  .mobile-drawer {
+    display: flex;
   }
 
   .topbar-inner {
@@ -1706,6 +1969,7 @@ a {
     justify-content: center;
     padding: 10px 12px;
     font-size: 13px;
+    min-height: 44px;
   }
 
   .gallery {
@@ -1809,6 +2073,7 @@ a {
   .amenity-card {
     padding: 14px 10px;
     gap: 6px;
+    min-height: 44px;
   }
 
   .amenity-icon-wrapper {
@@ -1828,6 +2093,7 @@ a {
   .safety-card {
     padding: 14px 10px;
     gap: 6px;
+    min-height: 44px;
   }
 
   .safety-icon-wrapper {
@@ -1887,6 +2153,7 @@ a {
 
   .calendar-day {
     font-size: 15px;
+    min-height: 44px;
   }
 
   .all-photos-grid {
@@ -1900,13 +2167,13 @@ a {
   .modal-close {
     right: 12px;
     top: 12px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .lightbox button {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .lightbox .prev {
@@ -1930,6 +2197,389 @@ a {
   .reserve-button {
     padding: 16px 20px;
     font-size: 16px;
+    min-height: 48px;
+  }
+}
+
+/* Mobile - Bottom booking bar, calendar bottom sheet refinements */
+@media (max-width: 480px) {
+  .mobile-booking-bar {
+    display: block;
+  }
+
+  /* Hide sidebar booking card on mobile since we have bottom bar */
+  .booking-card {
+    display: none;
+  }
+
+  .topbar {
+    height: 52px;
+  }
+
+  .topbar-inner {
+    padding: 0 12px;
+  }
+
+  .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-menu-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .container {
+    padding: 0 12px;
+    padding-bottom: 100px; /* Space for bottom booking bar */
+  }
+
+  .title-row h1 {
+    font-size: 20px;
+  }
+
+  .title-actions {
+    flex-direction: column;
+  }
+
+  .title-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+  }
+
+  .gallery {
+    border-radius: 0;
+    margin-bottom: 12px;
+  }
+
+  .gallery-main {
+    aspect-ratio: 1/1;
+    border-radius: 0;
+  }
+
+  .gallery-side {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+  }
+
+  .gallery-tile {
+    border-radius: 0;
+    min-height: 100px;
+  }
+
+  .view-all-tile {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-radius: 0;
+  }
+
+  .intro h2 {
+    font-size: 16px;
+  }
+
+  .intro p {
+    font-size: 13px;
+  }
+
+  .rating strong {
+    font-size: 16px;
+  }
+
+  .favorite-banner {
+    padding: 14px;
+    border-radius: 0;
+    margin-bottom: 20px;
+  }
+
+  .favorite-banner strong {
+    font-size: 15px;
+  }
+
+  .favorite-banner p {
+    font-size: 13px;
+  }
+
+  .host-section {
+    padding: 14px;
+    border-radius: 0;
+    margin-bottom: 20px;
+  }
+
+  .host-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .host-section h3 {
+    font-size: 16px;
+  }
+
+  .highlights h2,
+  .description h2,
+  .amenity-list h2,
+  .safety-section h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .highlight-card {
+    padding: 12px;
+  }
+
+  .highlight-card strong {
+    font-size: 13px;
+  }
+
+  .highlight-card p {
+    font-size: 12px;
+  }
+
+  .amenity-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .amenity-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+
+  .amenity-icon-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .safety-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .safety-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+
+  .safety-icon-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .date-field {
+    padding: 12px;
+  }
+
+  .date-trigger {
+    min-height: 48px;
+    padding: 10px 12px;
+  }
+
+  .date-label {
+    font-size: 11px;
+    margin-right: 8px;
+  }
+
+  .date-value {
+    font-size: 14px;
+  }
+
+  .calendar-dropdown {
+    padding: 14px;
+    border-radius: 16px 16px 0 0;
+    max-height: 85vh;
+    overflow: hidden;
+  }
+
+  .calendar-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .calendar-title {
+    font-size: 14px;
+  }
+
+  .calendar-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .calendar-weekdays {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .calendar-footer {
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+
+  .calendar-clear {
+    padding: 10px 16px;
+    font-size: 13px;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .mobile-booking-bar-inner {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .mobile-booking-total {
+    font-size: 22px;
+  }
+
+  .mobile-booking-reserve {
+    padding: 14px 20px;
+    font-size: 16px;
+    min-height: 48px;
+    min-width: 120px;
+  }
+
+  .mobile-booking-breakdown {
+    padding: 0 12px 12px;
+  }
+
+  .mobile-breakdown-row {
+    padding: 6px 0;
+    font-size: 12px;
+  }
+
+  .price-line {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+
+  .price-amount {
+    font-size: 22px;
+  }
+
+  .price-period {
+    font-size: 13px;
+  }
+
+  .guest-picker {
+    margin-bottom: 16px;
+  }
+
+  .guest-select-wrapper select {
+    padding: 14px 44px 14px 44px;
+    font-size: 16px; /* prevents zoom on iOS */
+    min-height: 48px;
+  }
+
+  .guest-select-wrapper svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .reserve-button {
+    padding: 16px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    min-height: 48px;
+  }
+
+  .no-charge {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .breakdown-row {
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .breakdown-row.total {
+    padding-top: 12px;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .host-preview {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .policies {
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+
+  .policy-item {
+    font-size: 12px;
+    min-height: 44px;
+  }
+
+  .all-photos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .all-photos-header h2 {
+    font-size: 18px;
+  }
+
+  .lightbox {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .lightbox img {
+    max-height: 80vh;
+  }
+
+  .lightbox button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .airbnb-footer {
+    padding: 20px 12px;
+    margin-top: 32px;
+  }
+
+  .academic-notice {
+    font-size: 12px;
+  }
+
+  .mobile-drawer {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -2287,6 +2937,15 @@ a {
   .gallery-tile {
     min-height: 80px;
   }
+
+  .mobile-booking-total {
+    font-size: 20px;
+  }
+
+  .mobile-booking-reserve {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
 }
 
 /* Landscape mobile */
@@ -2306,6 +2965,193 @@ a {
 
   .lightbox {
     max-height: 95vh;
+  }
+
+  .mobile-booking-bar {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .calendar-day:hover:not(.disabled):not(.selected):not(.range-start):not(.range-end) {
+    background: transparent;
+  }
+
+  .gallery-main:hover img,
+  .gallery-tile:hover img,
+  .all-photos-grid button:hover img {
+    transform: none;
+  }
+
+  .highlight-card:hover,
+  .amenity-card:hover,
+  .safety-card:hover {
+    border-color: var(--line);
+    background: transparent;
+  }
+
+  .title-actions button:hover,
+  .host-link:hover,
+  .profile-button:hover {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .mobile-drawer-nav a:hover,
+  .mobile-drawer-close:hover,
+  .mobile-drawer-actions .host-link:hover {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .mobile-booking-reserve:hover:not(:disabled),
+  .reserve-button:hover:not(:disabled) {
+    background: var(--airbnb-red);
+  }
+}
+
+/* Safe area insets for notched phones */
+@supports (padding: max(0px)) {
+  .airbnb-app {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+
+  .topbar-inner {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .booking-card {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .calendar-dropdown {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .modal-backdrop {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .airbnb-footer {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-booking-bar {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .mobile-drawer {
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Focus visible improvements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.date-trigger:focus-visible,
+.calendar-nav:focus-visible,
+.calendar-day:focus-visible,
+.calendar-clear:focus-visible,
+.guest-select-wrapper select:focus-visible,
+.reserve-button:focus-visible,
+.mobile-booking-reserve:focus-visible,
+.mobile-menu-button:focus-visible,
+.mobile-drawer-close:focus-visible,
+.mobile-drawer-nav a:focus-visible,
+.modal-close:focus-visible,
+.lightbox button:focus-visible,
+.title-actions button:focus-visible,
+.host-link:focus-visible,
+.profile-button:focus-visible,
+.amenity-card:focus-visible,
+.safety-card:focus-visible,
+.highlight-card:focus-visible {
+  outline: 3px solid #FF9BB0;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .topbar,
+  .mobile-menu-button,
+  .mobile-drawer-backdrop,
+  .mobile-drawer,
+  .mobile-booking-bar,
+  .booking-card,
+  .title-actions,
+  .favorite-banner,
+  .host-section,
+  .text-link,
+  .reserve-button,
+  .policies,
+  .airbnb-footer,
+  .toast,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .content-grid {
+    display: block;
+  }
+
+  .gallery {
+    display: none;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .description p {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .breakdown {
+    border-top: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  .highlight-card,
+  .amenity-card,
+  .safety-card {
+    border: 1px solid #ccc;
+    break-inside: avoid;
   }
 }
 

@@ -28,6 +28,7 @@ import {
   AlertTriangle,
   Lock,
   Calendar,
+  X as XIcon,
 } from "lucide-react";
 
 const photos = [
@@ -135,6 +136,7 @@ const DatePicker = forwardRef<DatePickerRef, {
     opacity: 0,
     pointerEvents: 'none',
   });
+  const [isMobile, setIsMobile] = useState(false);
   const internalRef = useRef<HTMLDivElement>(null);
 
   useImperativeHandle(ref, () => ({
@@ -151,6 +153,13 @@ const DatePicker = forwardRef<DatePickerRef, {
       document.body.removeChild(container);
     };
   }, [label]);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 480);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -170,6 +179,26 @@ const DatePicker = forwardRef<DatePickerRef, {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
+    if (isMobile) {
+      // Mobile: bottom sheet - full width, anchored to bottom
+      setDropdownStyle({
+        top: 'auto',
+        bottom: '0',
+        left: '0',
+        right: '0',
+        width: '100vw',
+        maxWidth: '100vw',
+        minWidth: 'auto',
+        maxHeight: '85vh',
+        borderRadius: '16px 16px 0 0',
+        opacity: 1,
+        pointerEvents: 'auto',
+        overflow: 'hidden',
+      });
+      return;
+    }
+
+    // Desktop/tablet: centered dropdown
     // Horizontal: center on trigger but keep within viewport margins
     let left = rect.left + rect.width / 2 - dropdownWidth / 2;
     left = Math.max(16, Math.min(left, viewportWidth - dropdownWidth - 16));
@@ -193,6 +222,10 @@ const DatePicker = forwardRef<DatePickerRef, {
       minWidth: '580px',
       opacity: 1,
       pointerEvents: 'auto',
+      maxHeight: 'none',
+      borderRadius: '12px',
+      bottom: 'auto',
+      right: 'auto',
     });
   };
 
@@ -379,9 +412,11 @@ const DatePicker = forwardRef<DatePickerRef, {
         <span className="calendar-title">{monthName(0)} – {monthName(1)}</span>
         <button className="calendar-nav" onClick={nextMonth} aria-label="Próximo mês"><ArrowRight size={20} /></button>
       </div>
-      <div className="calendar-months">
-        {renderMonth(0)}
-        {renderMonth(1)}
+      <div className="calendar-months-wrapper" style={isMobile ? { maxHeight: 'calc(85vh - 140px)', overflowY: 'auto', paddingBottom: '20px' } : {}}>
+        <div className="calendar-months">
+          {renderMonth(0)}
+          {renderMonth(1)}
+        </div>
       </div>
       <div className="calendar-footer">
         <button className="calendar-clear" onClick={() => { onChange(""); setOpen(false); }}>
@@ -421,6 +456,7 @@ export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [notice, setNotice] = useState("");
   const [showFullDescription, setShowFullDescription] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const checkInPickerRef = useRef<DatePickerRef>(null);
   const checkOutPickerRef = useRef<DatePickerRef>(null);
 
@@ -458,7 +494,7 @@ export default function Home() {
 
   return (
     <div className="airbnb-app">
-      <header className="topbar">
+      <header className="topbar" role="banner">
         <div className="topbar-inner">
           <a className="brand" href="https://www.airbnb.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Airbnb Brasil">
             <img
@@ -481,8 +517,57 @@ export default function Home() {
               <Menu size={17} />
             </button>
           </div>
+          <button
+            className="mobile-menu-button"
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-drawer"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <XIcon size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </header>
+
+      {mobileMenuOpen && (
+        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
+      )}
+
+      <aside
+        id="mobile-drawer"
+        className="mobile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu de navegação"
+      >
+        <div className="mobile-drawer-header">
+          <a className="brand" href="https://www.airbnb.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Airbnb Brasil">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/2111/2111320.png"
+              alt=""
+              className="brand-icon"
+              width="28"
+              height="28"
+            />
+            <span>Airbnb</span>
+          </a>
+          <button
+            className="mobile-drawer-close"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Fechar menu"
+          >
+            <XIcon size={24} />
+          </button>
+        </div>
+        <nav className="mobile-drawer-nav" aria-label="Navegação principal">
+          <a href="#stay" onClick={() => setMobileMenuOpen(false)}>Acomodações</a>
+          <a href="#amenities" onClick={() => setMobileMenuOpen(false)}>Experiências</a>
+          <a href="#about" onClick={() => setMobileMenuOpen(false)}>Serviços</a>
+        </nav>
+        <div className="mobile-drawer-actions">
+          <button className="host-link" onClick={() => setMobileMenuOpen(false)}>Torne-se um anfitrião</button>
+        </div>
+      </aside>
 
       <main className="container" id="top">
         <div className="title-row">
@@ -731,6 +816,39 @@ export default function Home() {
           </aside>
         </div>
       </main>
+
+      {/* Bottom fixed booking bar for mobile */}
+      <div className="mobile-booking-bar" role="complementary" aria-label="Resumo da reserva">
+        <div className="mobile-booking-bar-inner">
+          <div className="mobile-booking-price">
+            <span className="mobile-booking-label">Total</span>
+            <span className="mobile-booking-total">{checkIn && checkOut ? money(total) : money(nightly)}</span>
+          </div>
+          <button
+            className="mobile-booking-reserve"
+            onClick={startCheckout}
+            disabled={isProcessing || !checkIn || !checkOut}
+          >
+            {isProcessing ? "Redirecionando..." : "Reservar"}
+          </button>
+        </div>
+        {checkIn && checkOut && (
+          <div className="mobile-booking-breakdown">
+            <div className="mobile-breakdown-row">
+              <span>{money(nightly)} x {nights} {nights === 1 ? "noite" : "noites"}</span>
+              <span>{money(subtotal)}</span>
+            </div>
+            <div className="mobile-breakdown-row">
+              <span>Taxa de limpeza</span>
+              <span>{money(cleaning)}</span>
+            </div>
+            <div className="mobile-breakdown-row">
+              <span>Taxa de serviço do Airbnb</span>
+              <span>{money(service)}</span>
+            </div>
+          </div>
+        )}
+      </div>
 
       <footer className="airbnb-footer" role="contentinfo">
         <div className="footer-content">
