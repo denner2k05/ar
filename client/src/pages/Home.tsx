@@ -609,7 +609,7 @@ export default function Home() {
       <main className="container" id="top">
         <div className="title-row">
           <div>
-            <div className="eyebrow"><MapPin size={14} /> São Paulo, São Paulo, Brasil</div>
+            <div className="eyebrow"><MapPin size={14} /> Rua João Lourenço, 150 - CEP 11730-000 Mongaguá - SP</div>
             <h1>Casa na Praia com Piscina e Wifi</h1>
           </div>
           <div className="title-actions">
