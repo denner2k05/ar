@@ -216,40 +216,51 @@ a {
   border-color: var(--airbnb-red);
 }
 
-/* Mobile Drawer */
-.mobile-drawer-backdrop {
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 110;
-  animation: fadeIn 0.2s ease;
+  z-index: 998;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  background: transparent;
 }
 
+/* Mobile Drawer */
 .mobile-drawer {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 320px;
-  max-width: 85vw;
+  width: min(86vw, 360px);
+  max-width: 360px;
   background: #fff;
-  z-index: 120;
-  display: none;
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+  display: flex;
   flex-direction: column;
   box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
-  animation: slideInRight 0.3s ease;
+  overflow-y: auto;
+  height: 100dvh;
 }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.mobile-drawer.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.mobile-drawer-backdrop {
+  display: none;
 }
 
 .mobile-drawer-header {
@@ -1879,12 +1890,8 @@ a {
     display: flex;
   }
 
-  .mobile-drawer-backdrop {
+  .mobile-menu-overlay {
     display: block;
-  }
-
-  .mobile-drawer {
-    display: flex;
   }
 
   .topbar-inner {
@@ -3181,13 +3188,35 @@ select:focus-visible,
     border-color: var(--line);
     color: var(--ink);
   }
+
+  .mobile-drawer-nav a:hover,
+  .mobile-drawer-close:hover,
+  .mobile-drawer-actions .host-link:hover {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .mobile-booking-reserve:hover:not(:disabled),
+  .reserve-button:hover:not(:disabled) {
+    background: var(--airbnb-red);
+  }
+}
+
+/* Desktop: hide mobile menu elements */
+@media (min-width: 901px) {
+  .mobile-menu-button,
+  .mobile-drawer,
+  .mobile-menu-overlay {
+    display: none;
+  }
 }
 
 /* Safe area insets for notched phones */
-@supports (padding: max(0px)) {
+@supports (padding: env(safe-area-inset-left)) {
   .airbnb-app {
-    padding-left: max(0px, env(safe-area-inset-left));
-    padding-right: max(0px, env(safe-area-inset-right));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
   .topbar-inner {

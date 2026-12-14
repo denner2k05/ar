@@ -460,6 +460,36 @@ export default function Home() {
   const checkInPickerRef = useRef<DatePickerRef>(null);
   const checkOutPickerRef = useRef<DatePickerRef>(null);
 
+  // Close mobile menu on Escape key
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  // Close mobile menu when viewport becomes desktop width
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const nights = useMemo(() => nightsBetween(checkIn, checkOut), [checkIn, checkOut]);
   const nightly = 300;
   const cleaning = 60;
@@ -518,11 +548,12 @@ export default function Home() {
             </button>
           </div>
           <button
+            type="button"
             className="mobile-menu-button"
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-drawer"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileMenuOpen((open) => !open)}
           >
             {mobileMenuOpen ? <XIcon size={24} /> : <Menu size={24} />}
           </button>
@@ -530,15 +561,21 @@ export default function Home() {
       </header>
 
       {mobileMenuOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
+        <button
+          type="button"
+          className="mobile-menu-overlay"
+          aria-label="Fechar menu"
+          onClick={() => setMobileMenuOpen(false)}
+        />
       )}
 
       <aside
-        id="mobile-drawer"
-        className="mobile-drawer"
+        id="mobile-menu"
+        className={`mobile-drawer ${mobileMenuOpen ? "is-open" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"
+        aria-hidden={!mobileMenuOpen}
       >
         <div className="mobile-drawer-header">
           <a className="brand" href="https://www.airbnb.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Airbnb Brasil">
