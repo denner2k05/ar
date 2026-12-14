@@ -943,6 +943,23 @@ a {
   height: fit-content;
 }
 
+/* Booking Card Inline - Prominent position after gallery */
+.booking-card-inline {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .booking-card-inline {
+    display: none;
+  }
+}
+
 .price-line {
   display: flex;
   justify-content: space-between;

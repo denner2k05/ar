@@ -640,6 +640,113 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Booking card inline - prominent position after gallery */}
+        <aside className="booking-card-inline" aria-labelledby="booking-heading-inline" role="complementary">
+          <h2 id="booking-heading-inline" className="visually-hidden">Reservar esta acomodação</h2>
+
+          <div className="price-line">
+            <div className="price-main">
+              <span className="price-amount">{money(nightly)}</span>
+              <span className="price-period">noite</span>
+            </div>
+            <div className="price-rating">
+              <span aria-hidden="true">★</span>
+              <strong>5,0</strong>
+            </div>
+          </div>
+
+          <div className="date-picker-group">
+            <div className="date-field">
+              <DatePicker
+                ref={checkInPickerRef}
+                label="Check-in"
+                value={checkIn}
+                onChange={setCheckIn}
+                min={todayISO()}
+                otherValue={checkOut}
+                isStart={true}
+              />
+            </div>
+            <div className="date-divider" aria-hidden="true" />
+            <div className="date-field">
+              <DatePicker
+                ref={checkOutPickerRef}
+                label="Checkout"
+                value={checkOut}
+                onChange={setCheckOut}
+                min={checkIn}
+                otherValue={checkIn}
+                isStart={false}
+              />
+            </div>
+          </div>
+
+          <div className="guest-picker">
+            <label>
+              <span>Hóspedes</span>
+              <div className="guest-select-wrapper">
+                <Users size={18} aria-hidden="true" />
+                <select value={guests} onChange={e => setGuests(Number(e.target.value))}>
+                  {[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n => (
+                    <option key={n} value={n}>{n} {n === 1 ? "hóspede" : "hóspedes"}</option>
+                  ))}
+                </select>
+                <ChevronDown size={17} aria-hidden="true" />
+              </div>
+            </label>
+          </div>
+
+          <button className="reserve-button" onClick={startCheckout} disabled={isProcessing || !checkIn || !checkOut}>
+            {isProcessing ? "Redirecionando para o Mercado Pago..." : "Reservar"}
+          </button>
+
+          <p className="no-charge">Você só será cobrado após a confirmação da reserva</p>
+
+          {checkIn && checkOut ? (
+            <div className="breakdown">
+              <div className="breakdown-row">
+                <span>{money(nightly)} x {nights} {nights === 1 ? "noite" : "noites"}</span>
+                <span>{money(subtotal)}</span>
+              </div>
+              <div className="breakdown-row">
+                <span>Taxa de limpeza</span>
+                <span>{money(cleaning)}</span>
+              </div>
+              <div className="breakdown-row">
+                <span>Taxa de serviço do Airbnb</span>
+                <span>{money(service)}</span>
+              </div>
+              <div className="breakdown-row total">
+              <strong>Total</strong>
+              <strong>{money(total)}</strong>
+            </div>
+          </div>
+          ) : (
+            <p className="no-charge" style={{textAlign: 'left', color: 'var(--muted)'}}>
+              Selecione as datas para ver o preço total
+            </p>
+          )}
+
+          <div className="host-preview">
+            <div className="host-avatar-small" aria-hidden="true">M</div>
+            <div>
+              <strong>Anfitrião: Marcelo</strong>
+              <span>Superhost · 5 anos hospedando</span>
+            </div>
+          </div>
+
+          <div className="policies">
+            <div className="policy-item">
+              <Check size={16} aria-hidden="true" />
+              <span>Cancelamento grátis até 48h antes do check-in</span>
+            </div>
+            <div className="policy-item">
+              <Check size={16} aria-hidden="true" />
+              <span>Suporte 24h durante a estadia</span>
+            </div>
+          </div>
+        </aside>
+
         <div className="content-grid" id="stay">
           <div className="main-content">
             <section className="intro">
