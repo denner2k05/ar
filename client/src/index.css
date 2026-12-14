@@ -956,7 +956,9 @@ a {
 
 @media (max-width: 480px) {
   .booking-card-inline {
-    display: none;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
   }
 }
 
