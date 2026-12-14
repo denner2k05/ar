@@ -996,7 +996,71 @@ export default function Home() {
 
       <footer className="airbnb-footer" role="contentinfo">
         <div className="footer-content">
-          <p className="academic-notice">Protótipo acadêmico de TCC — não afiliado ao Airbnb.</p>
+          <div className="footer-main">
+            <div className="footer-brand">
+              <a href="https://www.airbnb.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Airbnb Brasil">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111320.png" alt="" className="brand-icon" width="28" height="28" />
+                <span>Airbnb</span>
+              </a>
+            </div>
+            <nav className="footer-nav" aria-label="Links do rodapé">
+              <div className="footer-column">
+                <h4>Descobrir</h4>
+                <ul>
+                  <li><a href="#stay">Acomodações</a></li>
+                  <li><a href="#amenities">Experiências</a></li>
+                  <li><a href="#about">Serviços</a></li>
+                  <li><a href="#">Pesquisa</a></li>
+                </ul>
+              </div>
+              <div className="footer-column">
+                <h4>Suporte</h4>
+                <ul>
+                  <li><a href="#">Central de ajuda</a></li>
+                  <li><a href="#">Cancelamentos</a></li>
+                  <li><a href="#">Segurança</a></li>
+                  <li><a href="#">Acessibilidade</a></li>
+                </ul>
+              </div>
+              <div className="footer-column">
+                <h4>Anfitrião</h4>
+                <ul>
+                  <li><a href="#">Anuncie seu espaço</a></li>
+                  <li><a href="#">Dicas de hospedagem</a></li>
+                  <li><a href="#">Cobertura do anfitrião</a></li>
+                  <li><a href="#">Comunidade</a></li>
+                </ul>
+              </div>
+              <div className="footer-column">
+                <h4>Empresa</h4>
+                <ul>
+                  <li><a href="#">Sobre nós</a></li>
+                  <li><a href="#">Carreiras</a></li>
+                  <li><a href="#">Imprensa</a></li>
+                  <li><a href="#">Políticas</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+          <div className="footer-bottom">
+            <div className="footer-legal">
+              <a href="#">Privacidade</a>
+              <span aria-hidden="true">·</span>
+              <a href="#">Termos</a>
+              <span aria-hidden="true">·</span>
+              <a href="#">Mapa do site</a>
+              <span aria-hidden="true">·</span>
+              <a href="#">Configurações de cookies</a>
+            </div>
+            <div className="footer-copyright">
+              <span>© 2025 Airbnb, Inc. · Todos os direitos reservados</span>
+            </div>
+            <div className="footer-social">
+              <a href="#" aria-label="Airbnb no Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+              <a href="#" aria-label="Airbnb no Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+              <a href="#" aria-label="Airbnb no Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+            </div>
+          </div>
         </div>
       </footer>
 
