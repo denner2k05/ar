@@ -755,8 +755,8 @@ export default function Home() {
           <div className="main-content">
             <section className="intro">
               <div>
-                <h2>Casa inteira em São Paulo, Brasil</h2>
-                <p>14 hóspedes · 3 quartos · 5 camas · 2 banheiros</p>
+                <h2>Casa com Piscina em Mongaguá</h2>
+                <p>14 hóspedes · 3 quartos · 7 camas · 2 banheiros</p>
               </div>
               <div className="rating">
                 <strong>5,0</strong>
