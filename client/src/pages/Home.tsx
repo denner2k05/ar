@@ -10,6 +10,7 @@ import {
   Heart,
   Home as HomeIcon,
   MapPin,
+  Menu,
   Minus,
   Plus,
   Share,
