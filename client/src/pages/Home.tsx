@@ -10,7 +10,6 @@ import {
   Heart,
   Home as HomeIcon,
   MapPin,
-  Menu,
   Minus,
   Plus,
   Share,
@@ -543,9 +542,6 @@ export default function Home() {
           </nav>
           <div className="header-actions">
             <button className="host-link">Torne-se um anfitrião</button>
-            <button className="profile-button" aria-label="Menu do usuário">
-              <Menu size={17} />
-            </button>
           </div>
           <button
             type="button"
