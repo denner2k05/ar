@@ -495,8 +495,8 @@ export default function Home() {
 
   const nights = useMemo(() => nightsBetween(checkIn, checkOut), [checkIn, checkOut]);
   const nightly = 300;
-  const cleaning = 60;
-  const service = 40;
+  const cleaning = 0;
+  const service = 72.40;
   const subtotal = nightly * nights;
   const total = subtotal + cleaning + service;
 
