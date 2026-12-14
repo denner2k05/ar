@@ -651,7 +651,7 @@ export default function Home() {
           <div className="price-line">
             <div className="price-main">
               <span className="price-amount">{money(nightly)}</span>
-              <span className="price-period">noite</span>
+              <span className="price-period">Diária</span>
             </div>
             <div className="price-rating">
               <span aria-hidden="true">★</span>
@@ -709,7 +709,7 @@ export default function Home() {
           {checkIn && checkOut ? (
             <div className="breakdown">
               <div className="breakdown-row">
-                <span>{money(nightly)} x {nights} {nights === 1 ? "noite" : "noites"}</span>
+                <span>{money(nightly)} x {nights} {nights === 1 ? "diária" : "diárias"}</span>
                 <span>{money(subtotal)}</span>
               </div>
               <div className="breakdown-row">
@@ -859,7 +859,7 @@ export default function Home() {
             <div className="price-line">
               <div className="price-main">
                 <span className="price-amount">{money(nightly)}</span>
-                <span className="price-period">noite</span>
+                <span className="price-period">Diária</span>
               </div>
               <div className="price-rating">
                 <span aria-hidden="true">★</span>
@@ -917,7 +917,7 @@ export default function Home() {
             {checkIn && checkOut ? (
               <div className="breakdown">
                 <div className="breakdown-row">
-                  <span>{money(nightly)} x {nights} {nights === 1 ? "noite" : "noites"}</span>
+                  <span>{money(nightly)} x {nights} {nights === 1 ? "diária" : "diárias"}</span>
                   <span>{money(subtotal)}</span>
                 </div>
                 <div className="breakdown-row">
