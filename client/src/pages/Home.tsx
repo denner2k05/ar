@@ -163,13 +163,16 @@ const DatePicker = forwardRef<DatePickerRef, {
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (internalRef.current && !internalRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const clickedOnTrigger = internalRef.current && internalRef.current.contains(target);
+      const clickedOnDropdown = portalContainer && portalContainer.contains(target);
+      if (!clickedOnTrigger && !clickedOnDropdown) {
         setOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [portalContainer]);
 
   const positionDropdown = () => {
     if (!internalRef.current) return;
